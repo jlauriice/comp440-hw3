@@ -1934,7 +1934,7 @@ If `claude update` fails or the version doesn't change, paste what it printed he
 <!-- transcript-session: 7c0f5f45-6abc-4616-acb7-f09c73f7e0f9 | 2026-11-17T04:34:58.114Z -->
 ## Session `7c0f5f45` — 2026-11-17 04:34:58
 
-*67 user turns. Tool output shortened; reasoning omitted.*
+*69 user turns. Tool output shortened; reasoning omitted.*
 
 **User:**
 I stopped the homework page on purpose. Don't ask me to start it: it must stay stopped until the last step of the file below. Run `git fetch https://github.com/shilad/comp440-hw3.git main`, then `git show FETCH_HEAD:UPDATE.md`. That file is my instructor's current procedure for updating this homework. Follow it exactly, as if I had typed it.
@@ -3889,5 +3889,61 @@ Run this in a terminal tab in this folder, and leave that tab open while you wor
 It opens the homework page in your browser, usually at http://127.0.0.1:8450. The command prints the exact address when it starts. If it says the page is already running, it gives the address. Open that.
 
 Finish your predictions under 1e before you open "Results". The full run's results are already there.
+
+**User:**
+alr my predictions are finished right? so you can go ahead
+
+**Claude:**
+- 🔧 `Bash` — sed -n '/^## 1e/,/^# Part 2/p' WRITEUP.md
+
+  ```
+  ## 1e. Start the full run, and predict
+  
+  Predict the share of claims each version will get right (its verdict matches the dataset's label), as a percentage. A guess is fine; the reasons are what I grade.
+  
+  | Version | 2 articles | 3 articles | 4 articles | Why you think so |
+  |---|---|---|---|---|
+  | No tools | 50%|42% |30% |With no tools at all, the model is relying strictly on well known, stored facts. So the more complex the claim gets, the poorer it becomes.|
+  | One search |65% | 53%|40% | A single search gives a glimpse of a look that helps identify the main entity but one query can not fully get enough data to make a judgement on several claims|
+  | Agent |85% | 79% | 72%| I am expecting a higher accuracy here because the agent can run iterative searches, use wikidata for fast facts and read several sectioins from different pages. So it's ac...
+  
+  How many lookups will the agent make per claim, on average? Why?
+  
+  ... (3 more lines)
+  ```
+
+Yes. I read 1e in WRITEUP.md. Every cell of the predictions table is filled in, and the lookups question has your answer.
+
+One number to check: your answer mentions a "15 lookup budget limit". In my_loop.py, your budget levels are now 12, 8 or 3, since you changed the top level from 15 to 12 during the update.
+
+The full run has ended, so step 1e is complete. The next step is 2a, "Compare accuracy", where you read the run's results. Start it from the homework page: paste its prompt into this chat, or use its command for a new session.
+
+**User:**
+Good call. 
+
+Start step 2a. Read .workbench/2a.md and follow it from now on, in place of your instructions for any other step.
+
+**Claude:**
+- 🔧 `Bash` — sed -n '/^# This session/,$p' .workbench/2a.md; echo "=== ls ==="; ls runs/part2; echo "=== WRITEUP 2a ==="; sed -n '/^## 2a/,/^## 2b/p' WRITEUP.md
+
+  ```
+  # This session: one step of the assignment
+  
+  You help with one step, and only this one: 2a, "Compare accuracy", in Part 2 (The agent against the baselines).
+  What this step is, as the page says it under the step's title: In this step you find out how often each of the three versions matched the dataset's label on your 100 evaluation claims. You compare ...
+  This step takes about 25 minutes, as the page says. Say so if the student asks.
+  The student talks to you in a terminal. Beside it, a web page shows every step of the assignment,
+  each with its own Claude Code session, and this step's instructions, which say:
+  
+  <step-instructions>
+  In this step you find out how often each of the three versions matched the dataset's label on your 100
+  evaluation claims. You compare those numbers with your predictions from 1e.
+  
+  ... (164 more lines)
+  ```
+
+I'm on step 2a now.
+
+In this step you find out how often each of the three versions matched the dataset's label on your 100 evaluation claims, and compare those numbers with your predictions from 1e. The full run has finished: runs/part2/report.txt is there. Next, open "Results" at the top of the homework page, then "runs/part2", and read "Accuracy". When you're ready, ask me to paste the report into the empty block under 2a in WRITEUP.md.
 
 <!-- end-session: 7c0f5f45-6abc-4616-acb7-f09c73f7e0f9 -->

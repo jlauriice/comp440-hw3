@@ -152,7 +152,7 @@ Predict the share of claims each version will get right (its verdict matches the
 
 How many lookups will the agent make per claim, on average? Why?
 
-> 6-8 per claim, based on the data a 2 article claim typically takes about 4 or 5 lookups (one or two searches plus reading the target articles or checking Wikidata), while 3 and 4 article claims require chaining multiple searches and section reads together up toward the 8 or 15 lookup budget limit
+> 6-8 per claim, based on the data a 2 article claim typically takes about 4 or 5 lookups (one or two searches plus reading the target articles or checking Wikidata), while 3 and 4 article claims require chaining multiple searches and section reads together up toward the 8 or 12 lookup budget limit
 
 # Part 2: The agent against the baselines
 
