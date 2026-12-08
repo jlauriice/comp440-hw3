@@ -1,0 +1,48 @@
+{
+  "step": "1d",
+  "title": "Write the agent's instructions",
+  "session_id": null,
+  "conversations": [],
+  "complete": true,
+  "checkpoints": [
+    {
+      "text": "Your own instructions are in instructions.md, and say: how to break a claim into pieces; when to use wikidata; when to stop; when to answer \"doesn't say\"",
+      "reached": true
+    },
+    {
+      "text": "The second run on your 12 development claims is saved",
+      "reached": true
+    },
+    {
+      "text": "Your answer is in WRITEUP.md",
+      "reached": true
+    }
+  ],
+  "answers": [
+    {
+      "question": "What changed in the agent's traces after you wrote your instructions? Give one claim as an example.",
+      "answer": "After adding new instructions, my agent searched much more efficiently and stopped wasting turns guessing pages that don't exist or sections. The flip side though is that it also became a bit too quick to infer unstated details. For example, on the Arkady Raikin claim, the before run took 8 lookups because it tried reading a fake \"Satirikon Theatre\" page and a non-existent \"Family\" section before rightly answering doesn't say, whereas the after run cut those wasted reads down to 6 lookups, but wrongly stretched the text to call Konstantin the \"youngest son\" and changed its verdict to supported.",
+      "written_by": "the student"
+    }
+  ],
+  "record": [
+    {
+      "kind": "mark",
+      "reached": [
+        "Your own instructions are in instructions.md, and say: how to break a claim into pieces; when to use wikidata; when to stop; when to answer \"doesn't say\"",
+        "The second run on your 12 development claims is saved",
+        "Your answer is in WRITEUP.md"
+      ],
+      "time": "2026-12-07T18:50:48-06:00"
+    }
+  ],
+  "told_the_page": [
+    {
+      "time": "2026-12-07T18:50:48-06:00",
+      "kind": "checkpoint",
+      "n": 1,
+      "text": "Your own instructions are in instructions.md, and say: how to break a claim into pieces; when to use wikidata; when to stop; when to answer \"doesn't say\""
+    }
+  ],
+  "turns": 0
+}

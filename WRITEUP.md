@@ -67,16 +67,34 @@ The Background and an example outline are under 1a on the homework page, and in 
 
 Write your outline of the loop in the code block: what it remembers, what it repeats, and every way it stops.
 
-```
-```
+
+
+
+>Remembers: The conversation history (messages), lookup count and budget (steps and max_steps), saved read/wikidata text (read_so_far), rejected answer count (rejected), warning flags (reminded and out_of_steps_sent), and step log (trace).
+>
+>Repeats: Sends the history and tools to the model, reminds it once if it skips calling a tool, runs lookups if steps remain, checks submitted answers against saved text, and sends all tool results back in one turn.
+>
+>Stops: When the model refuses (DECLINED), stops calling tools after a reminder (NO_ANSWER), submits a valid answer (ACCEPTED), gets rejected MAX_REJECTED times (REJECTED_TOO_OFTEN), or requests another lookup after already being told it ran out of steps (RAN_OUT).
+
 
 List each thing your loop remembers from one turn to the next, and say what would go wrong without it.
 
+ 
+>Without messages, the model would most likely forget the claim and repeat the same searches forever. 
 >
+>Without steps and max_steps, the loop could never enforce the all important lookup limit. 
+>
+>Without read_so_far, it could not verify whether the model's quoted evidence came from an actual page or not. 
+>
+>Without rejected, reminded, and out_of_steps_sent, a stuck model would keep getting the same warnings indefinitely instead of stopping. 
+ 
+
 
 Now open `reference_loop.py` and compare it with your loop. Describe one difference in implementation and the resulting effects on agent behavior.
 
+> The key difference here is that my loop has a special way of determining the maximum number of steps that I designed depending on level of difficulty of the prompt whereas in reference_loop.py, max_steps defaults to a single fixed constant (MAX_STEPS) for every claim. 
 >
+>The resulting effect is that my agent may be more resource effective compared to the refference agent. 
 
 ## 1b. Be the agent
 
@@ -86,11 +104,21 @@ List your lookups, in order. Ask Claude to paste every column but the last from 
 
 | # | Tool | What you asked for | Why you chose it |
 |---|---|---|---|
-| 1 | | | |
+| 1 | search | Vic and Anthony's Steakhouse | Logical first step |
+| 2 | read | Vic & Anthony's Steakhouse | Needed more Info|
+| 3 | search | American Casino combined with California club | Didn't find anything about american casino, wanted to find out|
+| 4 | read | Vic & Anthony's Steakhouse, section: History | Searching history to find the story of the american casino california club merge |
+| 5 | wikidata | Vic & Anthony's Steakhouse, property: past owners | Testing out how wikidata works|
+| 6 | search | Landry's Inc | Looking for info on Landry's and a hint at the Cali club issue |
+| 7 | read | Fertitta Entertainment | Digging for more context |
+| 8 | read | Landry's | Reading the search I made in 6|
+| 9 | read | Landry's, section: casinos | Looking for info on the casinos |
+| 10 | read | Landry's, section: Gold nugget casino | Wasted search, misquoted |
+| 11 | read | Landry's, section: Golden Nugget casinos | More info on Casinos, couldn't find a verdict |
 
 What is your verdict on the claim, and which sentence or sentences from what you read is it based on?
 
->
+> Doesn't say is my verdict - Whilst what I read confirmed that Landry's Inc owns several casino's and vic & Anthony's , I did not have enough data to prove taht it's located at the casino that was combined with the california club.
 
 ## 1c. Watch the agent work
 
@@ -98,19 +126,19 @@ List the three traces you read closely. At least one should be a claim the agent
 
 | # | Claim (first few words) | Articles | Did it match the dataset's label? | Did it get there for a good reason? Why or why not |
 |---|---|---|---|---|
-| 1 | | | | |
-| 2 | | | | |
-| 3 | | | | |
+| 1 | Scotland holds both|2| yes |Yes, it followed a trail to get there and still chose not to affirm it which was the right decision. |
+| 2 |Vic and Anthony's Steakhouse |4| yes|Yes, it verified every link in the chain across multiple articles basically confirming the steakhouse is inside the Golden Nugget Las Vegas, that the casino was combined with the California Club in 1973, and that it is owned by Landry's, Inc. |
+| 3 | Four operas are among |2|No |The agent actually read the right pages and correctly noticed that Penderecki's Wikipedia article lists orchestral and choral pieces not his operas,as his best-known works, even though the dataset's label says supported.|
 
 Which trace did you find most interesting, and what did the agent do well or badly in it?
 
->
+> The third trace was the most interesting because the agent searched really badly at first, wasting five turns on overly specific queries before finally just searching "Prelude for Clarinet". Once it actually opened the pages though, it read really carefully and caught that Penderecki's best-known works aren't his operas, so it refuted the claim for a totally valid reason even though it didn't match the dataset.
 
 ## 1d. Write the agent's instructions
 
 What changed in the agent's traces after you wrote your instructions? Give one claim as an example.
 
->
+> After adding new instructions, my agent searched much more efficiently and stopped wasting turns guessing pages that don't exist or sections. The flip side though is that it also became a bit too quick to infer unstated details. For example, on the Arkady Raikin claim, the before run took 8 lookups because it tried reading a fake "Satirikon Theatre" page and a non-existent "Family" section before rightly answering doesn't say, whereas the after run cut those wasted reads down to 6 lookups, but wrongly stretched the text to call Konstantin the "youngest son" and changed its verdict to supported.
 
 ## 1e. Start the full run, and predict
 
@@ -118,13 +146,13 @@ Predict the share of claims each version will get right (its verdict matches the
 
 | Version | 2 articles | 3 articles | 4 articles | Why you think so |
 |---|---|---|---|---|
-| No tools | | | | |
-| One search | | | | |
-| Agent | | | | |
+| No tools | 50%|42% |30% |With no tools at all, the model is relying strictly on well known, stored facts. So the more complex the claim gets, the poorer it becomes.|
+| One search |65% | 53%|40% | A single search gives a glimpse of a look that helps identify the main entity but one query can not fully get enough data to make a judgement on several claims|
+| Agent |85% | 79% | 72%| I am expecting a higher accuracy here because the agent can run iterative searches, use wikidata for fast facts and read several sectioins from different pages. So it's accuray doesn't drop as fast as the claims get more complex|
 
 How many lookups will the agent make per claim, on average? Why?
 
->
+> 6-8 per claim, based on the data a 2 article claim typically takes about 4 or 5 lookups (one or two searches plus reading the target articles or checking Wikidata), while 3 and 4 article claims require chaining multiple searches and section reads together up toward the 8 or 15 lookup budget limit
 
 # Part 2: The agent against the baselines
 

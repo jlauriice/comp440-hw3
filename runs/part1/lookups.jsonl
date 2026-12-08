@@ -1,0 +1,11 @@
+{"tool": "search", "input": {"query": "Vic and Anthony's Steakhouse"}}
+{"tool": "read", "input": {"title": "Vic & Anthony's Steakhouse", "section": null}}
+{"tool": "search", "input": {"query": "American Casino combined with California club"}}
+{"tool": "read", "input": {"title": "Vic & Anthony's Steakhouse", "section": "History"}}
+{"tool": "wikidata", "input": {"entity": "Vic & Anthony's Steakhouse", "property": "past owners"}}
+{"tool": "search", "input": {"query": "Landry's Inc"}}
+{"tool": "read", "input": {"title": "Fertitta Entertainment", "section": null}}
+{"tool": "read", "input": {"title": "Landry's", "section": null}}
+{"tool": "read", "input": {"title": "Landry's", "section": "casinos"}}
+{"tool": "read", "input": {"title": "Landry's", "section": "Gold nugget casino"}}
+{"tool": "read", "input": {"title": "Landry's", "section": "Golden Nugget casinos"}}

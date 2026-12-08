@@ -1,0 +1,15 @@
+Share of claims where the verdict matched the label:
+
+                             agent
+HoVer, 2 articles          1/4    
+HoVer, 3 articles          4/4    
+HoVer, 4 articles          2/4    
+All                        7/12   
+
+HoVer, supported           3/6    
+HoVer, not supported       4/6    
+
+Average per claim:
+
+                         lookups   seconds
+agent                        7.2      10.2

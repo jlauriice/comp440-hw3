@@ -1,0 +1,17 @@
+Share of claims where the verdict matched the label:
+
+                          no-tools  one-search       agent
+HoVer, 2 articles         19/34       18/34       21/34   
+HoVer, 3 articles         23/33       16/33       27/33   
+HoVer, 4 articles         18/33       17/33       20/33   
+All                       60/100      51/100      68/100  
+
+HoVer, supported          13/50        1/50       27/50   
+HoVer, not supported      47/50       50/50       41/50   
+
+Average per claim:
+
+                         lookups   seconds
+no-tools                     0.0       3.5
+one-search                   2.0       4.4
+agent                        4.6       7.7

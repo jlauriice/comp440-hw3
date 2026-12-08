@@ -6,11 +6,11 @@
     "f989412e-676c-4bba-afc0-eda645d1d2c3",
     "e1d545a4-9cb5-4c7d-8d57-a3642a9bfbc3"
   ],
-  "complete": false,
+  "complete": true,
   "checkpoints": [
     {
       "text": "Your outline is in WRITEUP.md",
-      "reached": false
+      "reached": true
     },
     {
       "text": "Your loop in my_loop.py passes every rule of the check",
@@ -18,24 +18,24 @@
     },
     {
       "text": "Your answers are in WRITEUP.md",
-      "reached": false
+      "reached": true
     }
   ],
   "answers": [
     {
       "question": "Write your outline of the loop in the code block: what it remembers, what it repeats, and every way it stops.",
-      "answer": "",
-      "written_by": null
+      "answer": "Remembers: The conversation history (messages), lookup count and budget (steps and max_steps), saved read/wikidata text (read_so_far), rejected answer count (rejected), warning flags (reminded and out_of_steps_sent), and step log (trace).\n\nRepeats: Sends the history and tools to the model, reminds it once if it skips calling a tool, runs lookups if steps remain, checks submitted answers against saved text, and sends all tool results back in one turn.\n\nStops: When the model refuses (DECLINED), stops calling tools after a reminder (NO_ANSWER), submits a valid answer (ACCEPTED), gets rejected MAX_REJECTED times (REJECTED_TOO_OFTEN), or requests another lookup after already being told it ran out of steps (RAN_OUT).",
+      "written_by": "the student"
     },
     {
       "question": "List each thing your loop remembers from one turn to the next, and say what would go wrong without it.",
-      "answer": "",
-      "written_by": null
+      "answer": "Without messages, the model would most likely forget the claim and repeat the same searches forever. \n\nWithout steps and max_steps, the loop could never enforce the all important lookup limit. \n\nWithout read_so_far, it could not verify whether the model's quoted evidence came from an actual page or not. \n\nWithout rejected, reminded, and out_of_steps_sent, a stuck model would keep getting the same warnings indefinitely instead of stopping.",
+      "written_by": "the student"
     },
     {
       "question": "Now open `reference_loop.py` and compare it with your loop. Describe one difference in implementation and the resulting effects on agent behavior.",
-      "answer": "",
-      "written_by": null
+      "answer": "The key difference here is that my loop has a special way of determining the maximum number of steps that I designed depending on level of difficulty of the prompt whereas in reference_loop.py, max_steps defaults to a single fixed constant (MAX_STEPS) for every claim. \n\nThe resulting effect is that my agent may be more resource effective compared to the refference agent.",
+      "written_by": "the student"
     }
   ],
   "record": [
@@ -368,6 +368,10 @@
     {
       "kind": "asked",
       "text": "okay let's keep going",
+      "reached": [
+        "Your outline is in WRITEUP.md",
+        "Your answers are in WRITEUP.md"
+      ],
       "time": "2026-11-16T10:14:01-06:00"
     }
   ],
