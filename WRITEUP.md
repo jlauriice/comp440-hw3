@@ -235,6 +235,8 @@ Fill in one row for each of the first eight failures in your full run, rows 1 to
 | 7 | | | | | |
 | 8 | | | | | |
 
+
+
 Where did you and Claude disagree, and who do you think is right?
 
 >
