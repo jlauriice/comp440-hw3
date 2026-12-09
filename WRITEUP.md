@@ -274,7 +274,9 @@ How many of your evaluation claims did the agent match before the change and aft
 
 Quote one claim the agent matched before the change and not after it, if there is one, and say what you think happened. If there is none, say so.
 
+> "American Christopher Townsend..."
 >
+>Before the change, the agent rightly answered doesn't say because Wikipedia didn't confirm his nationality. After the change, digging further led it to verify his Iron Man 3 credit and jump to supported, overlooking that he is British, not American.
 
 ## 3c. Write it up
 

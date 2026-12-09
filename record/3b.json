@@ -3,7 +3,7 @@
   "title": "Make one change",
   "session_id": null,
   "conversations": [],
-  "complete": false,
+  "complete": true,
   "checkpoints": [
     {
       "text": "Your loop counts tokens, and the check passes it",
@@ -19,7 +19,7 @@
     },
     {
       "text": "Your answers are in WRITEUP.md",
-      "reached": false
+      "reached": true
     }
   ],
   "answers": [
@@ -35,8 +35,8 @@
     },
     {
       "question": "Quote one claim the agent matched before the change and not after it, if there is one, and say what you think happened. If there is none, say so.",
-      "answer": "",
-      "written_by": null
+      "answer": "\"American Christopher Townsend...\"\n\nBefore the change, the agent rightly answered doesn't say because Wikipedia didn't confirm his nationality. After the change, digging further led it to verify his Iron Man 3 credit and jump to supported, overlooking that he is British, not American.",
+      "written_by": "the student"
     }
   ],
   "record": [
@@ -45,7 +45,8 @@
       "reached": [
         "Your loop counts tokens, and the check passes it",
         "You have made one change",
-        "The agent's run on your evaluation claims, with your change, is finished"
+        "The agent's run on your evaluation claims, with your change, is finished",
+        "Your answers are in WRITEUP.md"
       ],
       "time": "2026-12-08T21:53:06-06:00"
     }
