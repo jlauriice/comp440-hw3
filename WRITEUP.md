@@ -311,7 +311,7 @@ Two claims where the agent's quoted evidence supports its verdict and today's Wi
 
 What does this tell you about using a fixed dataset to judge a system that reads a live source?
 
-> Judging a live-retrieval agent against a static 2017 dataset conflates genuine agent errors with changes in the underlying source. When volunteer editors delete pages, trim trivia, or reword leads over time, a faithful agent gets penalized for reporting what Wikipedia actually says today—meaning static benchmark accuracy underestimates true performance unless paired with checks on whether the quoted evidence supports the verdict.
+> 
 
 ## Answers to questions the update removed
 
