@@ -288,7 +288,9 @@ What does the agent's loop add over one search, what does it cost, and when woul
 
 What did your claims show you about Wikipedia as a source? Where it was thin or wrong, why might that be, given who writes it?
 
+>Wikipedia is great for big, well-known topics, but it's not really representative of the more nich topics and always changing, so older datasets like HoVer easily fall out of sync with live pages.
 >
+>In my 3a failures, volunteer editors had trimmed out the Spawn detail (Row 3), deleted the page for Tiantan Stadium altogether (Row 7), or left minor unit details thin on No. 11 Squadron RAAF (Row 4). Because Wikipedia is written and policed by unpaid volunteers enforcing notability rules and deleting unsourced trivia, niche details quietly disappear or never get added in the first place
 
 Your numbers rest on 100 claims. Which of your conclusions would you trust on another 100 claims, which might be chance, and what would you measure to find out?
 
