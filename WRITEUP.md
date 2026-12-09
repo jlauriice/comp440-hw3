@@ -74,7 +74,7 @@ Write your outline of the loop in the code block: what it remembers, what it rep
 > (for Q3) Also remember whether an early-verdict reminder has already been sent for this claim (starting at false), so it only happens once per claim.
 >
 >Repeats: Sends the history and tools to the model, reminds it once if it skips calling a tool, runs lookups if steps remain, checks submitted answers against saved text, and sends all tool results back in one turn.
-> (q3) If the model tries to answer refuted or doesn't say after fewer than 4 lookups and still has budget left, and we haven't reminded it yet, mark that it has been reminded (without counting this toward the rejected answer limit) and reply: "Before you answer, check the remaining entities, locations, or details in the claim."
+> (q3) Before checking the submitted quotes, if the model tries to answer refuted or doesn't say after fewer than 4 lookups and still has budget left, and we haven't reminded it yet, mark that it has been reminded (without counting this toward the rejected answer limit), record the reminder in the trace, and reply: "Before you answer, check the remaining entities, locations, or details in the claim."
 >
 >Stops: When the model refuses (DECLINED), stops calling tools after a reminder (NO_ANSWER), submits a valid answer (ACCEPTED), gets rejected MAX_REJECTED times (REJECTED_TOO_OFTEN), or requests another lookup after already being told it ran out of steps (RAN_OUT).
 

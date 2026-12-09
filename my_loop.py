@@ -118,6 +118,9 @@ def run_agent(claim, client=None, max_steps=None, lookup=run_tool):
         max_steps = lookup_budget(claim)
     reminded = False   # whether the last reply had no tool call and got a reminder
     out_of_steps_sent = False   # whether an earlier turn sent OUT_OF_STEPS
+    # (for Q3) Also remember whether an early-verdict reminder has already been sent for this
+    # claim (starting at false), so it only happens once per claim.
+    early_reminded = False
     # Before the loop starts repeating: set the count of input and output tokens to zero.
     tokens = {"input": 0, "output": 0}
     while True:
@@ -150,6 +153,21 @@ def run_agent(claim, client=None, max_steps=None, lookup=run_tool):
             if call.name == "answer":
                 # Rule 4: check the answer; finish if it passes, send it back if not.
                 answer = clean_answer(call.input)
+                # (q3) Before checking the submitted quotes, if the model tries to answer refuted
+                # or doesn't say after fewer than 4 lookups and still has budget left, and we
+                # haven't reminded it yet, mark that it has been reminded (without counting this
+                # toward the rejected answer limit), record the reminder in the trace, and reply:
+                # "Before you answer, check the remaining entities, locations, or details in the
+                # claim."
+                if (answer["verdict"] in ("refuted", "doesn't say") and steps < 4
+                        and steps < max_steps and not early_reminded):
+                    early_reminded = True
+                    note = ("Before you answer, check the remaining entities, locations, or "
+                            "details in the claim.")
+                    trace.append({"tool": call.name, "input": call.input, "result": note})
+                    results.append({"type": "tool_result", "tool_use_id": call.id,
+                                    "content": note})
+                    continue
                 problem = answer_problem(answer, read_so_far)
                 if problem is None:
                     trace.append({"tool": call.name, "input": call.input, "result": ACCEPTED})
