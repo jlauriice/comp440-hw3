@@ -1934,7 +1934,7 @@ If `claude update` fails or the version doesn't change, paste what it printed he
 <!-- transcript-session: 7c0f5f45-6abc-4616-acb7-f09c73f7e0f9 | 2026-11-17T04:34:58.114Z -->
 ## Session `7c0f5f45` — 2026-11-17 04:34:58
 
-*69 user turns. Tool output shortened; reasoning omitted.*
+*72 user turns. Tool output shortened; reasoning omitted.*
 
 **User:**
 I stopped the homework page on purpose. Don't ask me to start it: it must stay stopped until the last step of the file below. Run `git fetch https://github.com/shilad/comp440-hw3.git main`, then `git show FETCH_HEAD:UPDATE.md`. That file is my instructor's current procedure for updating this homework. Follow it exactly, as if I had typed it.
@@ -3945,5 +3945,121 @@ Start step 2a. Read .workbench/2a.md and follow it from now on, in place of your
 I'm on step 2a now.
 
 In this step you find out how often each of the three versions matched the dataset's label on your 100 evaluation claims, and compare those numbers with your predictions from 1e. The full run has finished: runs/part2/report.txt is there. Next, open "Results" at the top of the homework page, then "runs/part2", and read "Accuracy". When you're ready, ask me to paste the report into the empty block under 2a in WRITEUP.md.
+
+**User:**
+go ahead
+
+**Claude:**
+- 🔧 `Read` — /Users/laurice/Documents/Collective Intelligence/comp440-hw3/runs/part2/report.txt
+
+  ```
+  1	Share of claims where the verdict matched the label:
+  2	
+  3	                          no-tools  one-search       agent
+  4	HoVer, 2 articles         19/34       18/34       21/34   
+  5	HoVer, 3 articles         23/33       16/33       27/33   
+  6	HoVer, 4 articles         18/33       17/33       20/33   
+  7	All                       60/100      51/100      68/100  
+  8	
+  9	HoVer, supported          13/50        1/50       27/50   
+  10	HoVer, not supported      47/50       50/50       41/50   
+  11	
+  12	Average per claim:
+  ... (6 more lines)
+  ```
+
+- 🔧 `Edit` — /Users/laurice/Documents/Collective Intelligence/comp440-hw3/WRITEUP.md
+
+  ```
+  The file /Users/laurice/Documents/Collective Intelligence/comp440-hw3/WRITEUP.md has been updated successfully. (note: the file had been modified on disk since you last read it — the edit applied c...
+  ```
+
+Here is runs/part2/report.txt. I pasted it word for word into the block under 2a in WRITEUP.md:
+
+```
+Share of claims where the verdict matched the label:
+
+                          no-tools  one-search       agent
+HoVer, 2 articles         19/34       18/34       21/34   
+HoVer, 3 articles         23/33       16/33       27/33   
+HoVer, 4 articles         18/33       17/33       20/33   
+All                       60/100      51/100      68/100  
+
+HoVer, supported          13/50        1/50       27/50   
+HoVer, not supported      47/50       50/50       41/50   
+
+Average per claim:
+
+                         lookups   seconds
+no-tools                     0.0       3.5
+one-search                   2.0       4.4
+agent                        4.6       7.7
+```
+
+Next, in the results viewer, open runs/part2 and read "Accuracy". It shows the same counts as percentages. Then type your answers to the three questions under 2a in WRITEUP.md, in your editor. You don't need to reply here. I can turn any count into a percentage, or show your 1e predictions, if you ask.
+
+**User:**
+<ide_opened_file>The user opened the file /Users/laurice/Documents/Collective Intelligence/comp440-hw3/WRITEUP.md in the IDE. This may or may not be related to the current task.</ide_opened_file>
+
+okay, next up
+
+**Claude:**
+- 🔧 `Bash` — sed -n '/^How do the results compare/,/^## 2b/p' WRITEUP.md
+
+  ```
+  How do the results compare with your predictions? Where were you furthest off? Use the numbers from your run, by number of articles.
+  
+  > My predictions underestimated the "no tools" baseline and overestimated the agent, while landing very close on one-search. 
+  >
+  >No-tools: Scored 55.9% (19/34) on 2 articles, 69.7% (23/33) on 3 articles, and 54.5% (18/33) on 4 articles, absolutely beating my 50%, 42%, and 30% guesses across the board, with the biggest misse...
+  >
+  >One-search: Scored 52.9% (18/34), 48.5% (16/33), and 51.5% (17/33), staying within 5–12 points of my 65%, 53%, and 40% guesses.
+  >
+  >Agent: Scored 61.8% (21/34), 81.8% (27/33), and 60.6% (20/33). It beat my 79% guess on 3 articles, so I was furthest off on 2-article and 4-article claims, and lookups averaged 4.6 instead of 6–8.
+  
+  Does the gap between the agent and the one-search baseline grow with the number of articles? What in the claims or the traces explains what you see?
+  
+  ... (7 more lines)
+  ```
+
+I read your 2a answers. All three are filled in. I checked each number against the report, and they all match, with two small rounding differences:
+
+- **Gap on 2 articles:** the exact gap is 3/34 = 8.8 points. You get 8.9 by subtracting the rounded percentages.
+- **One-search vs. your guesses:** the differences are 12.1, 4.5 and 11.5 points, a bit outside "5–12" at both ends.
+
+Change them if you like. Neither is wrong by more than rounding.
+
+The next step is 2b, "Check the evidence yourself". Start it from the homework page: paste its prompt into this chat, or use its command for a new session.
+
+**User:**
+<ide_selection>The user selected the lines 201 to 219 from /Users/laurice/Documents/Collective Intelligence/comp440-hw3/WRITEUP.md:
+## 2b. Check the evidence yourself
+
+Fill in one row for each of the first five claims in your full run, in the order of the claims file, where the agent's verdict is *supported* or *refuted*.
+
+| # | Claim (first few words) | Agent's verdict | Matched the dataset's label? | Does the quoted evidence support that verdict? | Why or why not |
+|---|---|---|---|---|---|
+| 1 | | | | | |
+| 2 | | | | | |
+| 3 | | | | | |
+| 4 | | | | | |
+| 5 | | | | | |
+
+Of the five, how many matched the dataset's label, and for how many of those does the quoted evidence support the verdict?
+
+>
+
+Is accuracy alone a good measure of this agent? Why or why not?
+
+>
+
+This may or may not be related to the current task.</ide_selection>
+
+what's next
+
+**Claude:**
+Next is step 2b, "Check the evidence yourself", the section you have selected. To start it, paste its prompt from the homework page into this chat, or use its command for a new session. Its prompt starts "Start step 2b."
+
+In that step you fill in the table for the first five claims in your full run where the agent's verdict is *supported* or *refuted*, and judge whether its quoted evidence supports each verdict.
 
 <!-- end-session: 7c0f5f45-6abc-4616-acb7-f09c73f7e0f9 -->

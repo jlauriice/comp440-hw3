@@ -161,19 +161,42 @@ How many lookups will the agent make per claim, on average? Why?
 Ask Claude to paste the report of your full run, from `runs/part2/report.txt`, into the empty block below.
 
 ```
+Share of claims where the verdict matched the label:
+
+                          no-tools  one-search       agent
+HoVer, 2 articles         19/34       18/34       21/34   
+HoVer, 3 articles         23/33       16/33       27/33   
+HoVer, 4 articles         18/33       17/33       20/33   
+All                       60/100      51/100      68/100  
+
+HoVer, supported          13/50        1/50       27/50   
+HoVer, not supported      47/50       50/50       41/50   
+
+Average per claim:
+
+                         lookups   seconds
+no-tools                     0.0       3.5
+one-search                   2.0       4.4
+agent                        4.6       7.7
 ```
 
 How do the results compare with your predictions? Where were you furthest off? Use the numbers from your run, by number of articles.
 
+> My predictions underestimated the "no tools" baseline and overestimated the agent, while landing very close on one-search. 
 >
+>No-tools: Scored 55.9% (19/34) on 2 articles, 69.7% (23/33) on 3 articles, and 54.5% (18/33) on 4 articles, absolutely beating my 50%, 42%, and 30% guesses across the board, with the biggest misses on 3 article and 4 article claims.
+>
+>One-search: Scored 52.9% (18/34), 48.5% (16/33), and 51.5% (17/33), staying within 5–12 points of my 65%, 53%, and 40% guesses.
+>
+>Agent: Scored 61.8% (21/34), 81.8% (27/33), and 60.6% (20/33). It beat my 79% guess on 3 articles, so I was furthest off on 2-article and 4-article claims, and lookups averaged 4.6 instead of 6–8.
 
 Does the gap between the agent and the one-search baseline grow with the number of articles? What in the claims or the traces explains what you see?
 
->
+> Not really, the gap spikes from 8.9 percent on 2 articles (61.8% vs. 52.9%) to 33.3 percent on 3 articles (81.8% vs. 48.5%), then drops right back to 9.1 percent on 4 articles (60.6% vs. 51.5%). One-search stays stuck around 50% because 2 lookups can't cover multiple pages, so it just defaults to "doesn't say" every time (getting 100% of not supported claims by accident and only 2% of supported ones). 4 article claims pack in extra hops and trickier comparisons where it misses a link or falls back to "doesn't say"
 
 The no-tools baseline read nothing. How did it do, and what does that tell you about these claims?
 
->
+>It actually got 60.0% without reading anything, beating one-search (51.0%), because it got 94% on not supported claims and only 26% on supported ones. That shows a lot of the false claims in this dataset have obvious mistakes the model catches from memory (like saying the 1814 Battle of Paris was against "Meiji Japan" or calling a soccer player a Dutch province). Plus, whenever it isn't sure about obscure details, it just guesses "doesn't say", which automatically counts as right for not supported claims.
 
 ## 2b. Check the evidence yourself
 
@@ -181,19 +204,19 @@ Fill in one row for each of the first five claims in your full run, in the order
 
 | # | Claim (first few words) | Agent's verdict | Matched the dataset's label? | Does the quoted evidence support that verdict? | Why or why not |
 |---|---|---|---|---|---|
-| 1 | | | | | |
-| 2 | | | | | |
-| 3 | | | | | |
-| 4 | | | | | |
-| 5 | | | | | |
+| 1 |Gregg Rolie and Rob Tyner, | refuted | No | yes| The quote and the claim contradict, the quote says Greg Rolie is an American keyboardist but claim is that he is not|
+| 2 |Patrick Mercer was suspended|refuted |no | yes|as per the quote he resigned on 29 april 2014, this supports the refuting claim even though the dataset labeled it supported |
+| 3 | This man directed the film Eve's | supported|yes |not sure, it's mixed | The quote prove that Paul directed Eve's Leaves and Jacques directed Break of day but nothing actually proves that Sloane directed less musicals.|
+| 4 | Queen Medb of the Connacht made | supported|yes |yes | the quote backs up the claim, it shows that Medb invaded Ulster and Ulster Scots is spoken there|
+| 5 | John McTiernan is | refuted| Yes| Yes| As per the quotes, Vonda McIntyre is not mentioned as starring in it, this directly refutes the claim |
 
 Of the five, how many matched the dataset's label, and for how many of those does the quoted evidence support the verdict?
 
->
+> 3 out of 5 matched. Only 2 of those quoted evidence that supports the verdict. It looks like in Q3 the agent guessed the comparison from the absence of musicals on Paul's page rather than quoting real proof, pretty neat. 
 
 Is accuracy alone a good measure of this agent? Why or why not?
 
->
+> Accuracy alone is not enough because as pointed by what I discovered alone, accuracy does not tell us if the agent used clever guesswork or actually found the proof. Also, there is some overreliance on the dataset lables it looks like for claims 1 and 2 the agent found exact wikipedia quotes proving the claims were false but accuracy penalized it bc the dataset had them labelled as supported. 
 
 # Part 3 (extra credit): Why the agent fails, and one change
 
