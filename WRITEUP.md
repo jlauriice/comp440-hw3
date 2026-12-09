@@ -298,6 +298,21 @@ Your numbers rest on 100 claims. Which of your conclusions would you trust on an
 >
 >The smaller differences—like dropping 5 claims from Part 2 to Part 3 (68% to 63%), no-tools beating one-search (60% vs. 51%), or the 3-article claims scoring way higher than 4-article ones (81.8% vs. 60.6%)—could honestly just be luck or weird dataset labels when you're only looking at 30 to 50 claims at a time. To be sure, I'd run the same setup on a much bigger batch (like 500+ claims), run it a few times to see how much the scores bounce around, and check whether the quotes actually match the verdict rather than just relying on the dataset label
 
+## Extra credit
+
+### Find where Wikipedia has changed
+
+Two claims where the agent's quoted evidence supports its verdict and today's Wikipedia disagrees with the dataset's label. If you read ten of the agent's wrong answers and found fewer than two, fill each remaining row with the closest case you found, and say in that row that it is not a clear case.
+
+| # | Claim (first few words) | The dataset's label | What today's Wikipedia says | What changed on the page, if you can tell |
+|---|---|---|---|---|
+| 1 | Spawn, a fictional character who Mustafa Shakir... | `supported` | Today's `Spawn (character)` confirms Todd McFarlane created Spawn, while `Mustafa Shakir` makes no mention of Spawn or any interest in playing him, so the agent answered `doesn't say`. | Volunteer editors removed the trivia/rumor about Mustafa Shakir expressing interest in playing Spawn from his *Biography and career* section after the 2017 HoVer snapshot. |
+| 2 | The people who migrated during the Northern... | `supported` | Today's Wikipedia has no page titled `Tiantan Stadium` (`read("Tiantan Stadium")` returns `"There is no Wikipedia page titled 'Tiantan Stadium'."`), and `Customs and etiquette in Chinese dining` says `"Greater China"` instead of `"part of a country"`, so the agent answered `doesn't say`. | The standalone `Tiantan Stadium` article that existed in the 2017 Wikipedia snapshot was later deleted/removed, and the lead of `Customs and etiquette in Chinese dining` was reworded from `"part of China"` to `"Greater China"`. |
+
+What does this tell you about using a fixed dataset to judge a system that reads a live source?
+
+> Judging a live-retrieval agent against a static 2017 dataset conflates genuine agent errors with changes in the underlying source. When volunteer editors delete pages, trim trivia, or reword leads over time, a faithful agent gets penalized for reporting what Wikipedia actually says today—meaning static benchmark accuracy underestimates true performance unless paired with checks on whether the quoted evidence supports the verdict.
+
 ## Answers to questions the update removed
 
 An update to the homework removed these questions. My answers to them are kept here as I wrote them.

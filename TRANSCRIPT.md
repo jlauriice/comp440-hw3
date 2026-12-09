@@ -1934,7 +1934,7 @@ If `claude update` fails or the version doesn't change, paste what it printed he
 <!-- transcript-session: 7c0f5f45-6abc-4616-acb7-f09c73f7e0f9 | 2026-11-17T04:34:58.114Z -->
 ## Session `7c0f5f45` — 2026-11-17 04:34:58
 
-*111 user turns. Tool output shortened; reasoning omitted.*
+*116 user turns. Tool output shortened; reasoning omitted.*
 
 **User:**
 I stopped the homework page on purpose. Don't ask me to start it: it must stay stopped until the last step of the file below. Run `git fetch https://github.com/shilad/comp440-hw3.git main`, then `git show FETCH_HEAD:UPDATE.md`. That file is my instructor's current procedure for updating this homework. Follow it exactly, as if I had typed it.
@@ -5939,5 +5939,177 @@ Start step 3c. Read .workbench/3c.md and follow it from now on, in place of your
 We're now on step 3c.
 
 In this step you write up what you learned, in your own words, and nothing runs. The task is to type your answers to the three 3c questions in WRITEUP.md, in your editor. When you want any of your numbers, ask me to show them: the two run reports, the agent's cost per claim, or your earlier answers.
+
+**User:**
+<ide_opened_file>The user opened the file /Users/laurice/Documents/Collective Intelligence/comp440-hw3/WRITEUP.md in the IDE. This may or may not be related to the current task.</ide_opened_file>
+
+check
+
+**Claude:**
+- 🔧 `Bash` — cd "/Users/laurice/Documents/Collective Intelligence/comp440-hw3" && grep -n -A 14 "^## 3c" WRITEUP.md
+
+  ```
+  281:## 3c. Write it up
+  282-
+  283-What does the agent's loop add over one search, what does it cost, and when would you not use an agent for a job like this? Use your numbers from Part 2 and Part 3.
+  284-
+  285->The loop lets the agent connect evidence across multiple sources and self-correct when a first lookup misses, raising accuracy from 51% to 68% (and from 2% to 54% on supported claims).
+  286->
+  287->That flexibility costs roughly double the lookups (4.6–4.9 vs. 2.0) and time (7.7–9.3s vs. 4.4s) per claim in Part 3. I wouldn't use an agent for simple, single-lookup facts, high-volume tasks...
+  288-
+  289-What did your claims show you about Wikipedia as a source? Where it was thin or wrong, why might that be, given who writes it?
+  290-
+  291->Wikipedia is great for big, well-known topics, but it's not really representative of the more nich topics and always changing, so older datasets like HoVer easily fall out of sync with live pa...
+  292->
+  ... (3 more lines)
+  ```
+
+I read the 3c section. Your numbers match the reports:
+- 51% for the one-search baseline and 68% for the agent.
+- On supported claims, 1/50 (2%) and 27/50 (54%).
+- 4.6 to 4.9 lookups against 2.0.
+- 7.7 to 9.3 seconds against 4.4.
+- 63% after your change.
+
+The first two questions have answers. The third, about which conclusions you'd trust on another 100 claims, is still empty.
+
+If you want the cost figures, ask me. runs/part3/after/report.txt has the agent's cost per claim. The baselines' cost is under "Cost" for runs/part2 in the results viewer.
+
+Before you submit, the README's Submitting section says how. The homework page doesn't submit it for you.
+
+**User:**
+youre tripping
+
+**Claude:**
+- 🔧 `Bash` — cd "/Users/laurice/Documents/Collective Intelligence/comp440-hw3" && sed -n '295,305p' WRITEUP.md
+
+  ```
+  Your numbers rest on 100 claims. Which of your conclusions would you trust on another 100 claims, which might be chance, and what would you measure to find out?
+  
+  >On a different set of 100 claims, I'd still trust the big gaps: the agent beating one-search overall (68% vs. 51%), one search basically never finding enough proof to mark claims supported (2% vs....
+  >
+  >The smaller differences—like dropping 5 claims from Part 2 to Part 3 (68% to 63%), no-tools beating one-search (60% vs. 51%), or the 3-article claims scoring way higher than 4-article ones (81.8% ...
+  
+  ## Answers to questions the update removed
+  
+  An update to the homework removed these questions. My answers to them are kept here as I wrote them.
+  
+  What does your loop send to the model on each turn? Give the line numbers in `my_loop.py`.
+  ```
+
+You're right, my mistake. My earlier read stopped at the question line, so I missed the answer under it. I've read it now. All three 3c answers are filled in, and the numbers in the third match the reports:
+- 68% vs. 51%
+- 2% vs. 54%
+- 68% to 63%
+- 60% vs. 51%
+- 81.8% (27/33) vs. 60.6% (20/33) for the agent on 3-article and 4-article claims
+
+The page ticks 3c by itself once it sees the answers in WRITEUP.md. What's left is submitting, which the page doesn't do. Follow the Submitting section of the README.
+
+**User:**
+<ide_selection>The user selected the lines 232 to 252 from /Users/laurice/Documents/Collective Intelligence/comp440-hw3/README.md:
+Any of these earns extra credit, and you may do more than one.
+
+**Why the agent fails, and one change.** Part 3 is extra credit: you sort the agent's failures on your
+claims, make one change aimed at the most common one, and write up what you found. Its steps are on the
+homework page, and its instructions are on [Part 3's page](instructions/part3.md).
+
+**Find where Wikipedia has changed.** Find claims where the agent's quoted evidence supports its verdict
+and today's Wikipedia disagrees with the dataset's label, which was made from the Wikipedia of 2017. The
+instructions are at the end of [Part 2's page](instructions/part2.md), under "Extra credit: find where
+Wikipedia has changed". Do it any time after Part 2.
+
+**Give the agent a fifth tool.** Give the agent a fifth tool that reads one other well-known public site,
+for example a government statistics site or an encyclopedia other than Wikipedia. Tell me which site
+before you start. Do it after Part 2, and after Part 3 if you do it, because it changes the agent. Then
+run the agent on your evaluation claims again. When do the two sources disagree, and how should the
+agent decide which to believe?
+
+Write what you found for the last two under a heading `## Extra credit` at the end of `WRITEUP.md`. Keep
+the homework page running while you work on it: once Part 2 is done, the page commits and pushes any
+further change about a minute after you save it, as `Part 2 updated`, or `Part 3 updated` if you did
+Part 3. Check on GitHub that your fork shows it.
+
+
+This may or may not be related to the current task.</ide_selection>
+
+what does it say
+
+**Claude:**
+The part you selected lists three ways to earn extra credit. You can do more than one:
+
+1. **Part 3**, "Why the agent fails, and one change". That's what you just finished: sorting the failures, making one change, and the write-up.
+2. **Find where Wikipedia has changed.** Look for claims where the agent's quoted evidence backs its verdict, but today's Wikipedia disagrees with the dataset's label, which came from Wikipedia as it was in 2017. The instructions are at the end of instructions/part2.md.
+3. **Give the agent a fifth tool** that reads one other well-known public site. You tell the instructor which site before you start, then run the agent on your evaluation claims again.
+
+Write-ups for options 2 and 3 go under a heading `## Extra credit` at the end of WRITEUP.md.
+
+The last part is about saving. Keep the homework page running. About a minute after you save a change, it commits and pushes it for you, as "Part 3 updated" since you did Part 3. Then check on GitHub that your fork shows the change.
+
+**User:**
+okay let's start with option 2, can you help me at all
+
+**Claude:**
+- 🔧 `Bash` — cd "/Users/laurice/Documents/Collective Intelligence/comp440-hw3" && grep -n "Extra credit" instructions/part2.md
+
+  ```
+  104:## Extra credit: find where Wikipedia has changed
+  134:**Write-up:** Type a heading `## Extra credit` at the end of `WRITEUP.md`. Under it, copy this, then
+  155:Extra credit section says.
+  ```
+
+- 🔧 `Read` — /Users/laurice/Documents/Collective Intelligence/comp440-hw3/instructions/part2.md
+
+  ```
+  104	## Extra credit: find where Wikipedia has changed
+  105	
+  106	This is extra credit, with no step on the homework page. Do it after Part 2, in any Claude session or
+  107	with none.
+  108	
+  109	HoVer labeled its claims from Wikipedia as it was in 2017; the agent reads today's Wikipedia. So some
+  110	answers that are wrong by the dataset's label may be right about today's Wikipedia.
+  111	
+  112	**Words in this step:** *The closest case* is the wrong answer that came nearest to qualifying.
+  113	
+  114	**Actions:**
+  115	
+  ... (41 more lines)
+  ```
+
+Yes, I can help with parts of it. Here's what the instructor's Part 2 page asks:
+
+1. In the results viewer, open "runs/part2". Click "Clear the filters", then set "Result" in "The agent" box to "does not match the dataset's label (any reason)".
+2. Go through the agent's wrong answers in order. For each, decide two things: whether its quoted evidence supports its verdict, and whether today's Wikipedia page disagrees with the dataset's label.
+3. For a claim that qualifies, look at its page as it was at the end of 2017. On Wikipedia, choose "View history", then "Filter revisions", set "To date" to 31 December 2017, and press "Show revisions". The first row is the 2017 version.
+4. Stop when you have two claims, or after ten wrong answers. If you found fewer than two, fill the rest with your closest case and say why it isn't clear.
+5. Under `## Extra credit` at the end of WRITEUP.md, copy in the table and question from the page and fill them in.
+
+What I can do:
+- Paste a claim's trace from runs/part2 here.
+- Read a page as the agent reads it today, when you name it: `uv run python lookup.py --no-log read "<page title>"`.
+- Explain anything along the way.
+
+Deciding whether evidence supports a verdict, and whether a claim qualifies, is your call. I can't choose pages for you either. Your 3a table already has your own judgments on the first eight wrong answers.
+
+**User:**
+can i see the extra credit table
+
+**Claude:**
+This is the block the instructor's Part 2 page says to copy under a `## Extra credit` heading at the end of WRITEUP.md. Fill in the table, and type your answer after the `>`:
+
+```
+Two claims where the agent's quoted evidence supports its verdict and today's Wikipedia disagrees with the dataset's label. If you read ten of the agent's wrong answers and found fewer than two, fill each remaining row with the closest case you found, and say in that row that it is not a clear case.
+
+| # | Claim (first few words) | The dataset's label | What today's Wikipedia says | What changed on the page, if you can tell |
+|---|---|---|---|---|
+| 1 | | | | |
+| 2 | | | | |
+
+What does this tell you about using a fixed dataset to judge a system that reads a live source?
+
+>
+```
+
+Paste it into WRITEUP.md in your editor, since I don't write there for this part. Then start with the first wrong answer in runs/part2 in the results viewer.
 
 <!-- end-session: 7c0f5f45-6abc-4616-acb7-f09c73f7e0f9 -->
