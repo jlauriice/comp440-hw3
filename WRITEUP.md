@@ -226,14 +226,14 @@ Fill in one row for each of the first eight failures in your full run, rows 1 to
 
 | Row | Claim (first few words) | Your label | The entry of the trace that shows it | Is the dataset's label right? (yes, no or can't tell) | Claude's label |
 |---|---|---|---|---|---|
-| 1 | Gregg Rollie and Rob Tyner| dataset's label is wrong| 3|no | |
-| 2 |Patric Mercer was suspended| dataset's label is wrong|4 |no | |
-| 3 |Spawn, a fictional character | Wikipedia missing or wrong|3 |yes | |
-| 4 | No. 11 Squadron RAAF| Wikipedia missing or wrong| 2 |yes| |
-| 5 | CamCutter was first revealed |quit too early|2 |yes | |
-| 6 | Moonwalk is a 1988 autobiography|dataset's label is wrong | 4|no | |
-| 7 | the people who migrated|Wikipedia missing or wrong |2 |yes | |
-| 8 |The main character portrayed |misread (i think) | 5 |yes | |
+| 1 | Gregg Rollie and Rob Tyner| dataset's label is wrong| 3|no | the dataset's label is wrong (entry 3) |
+| 2 |Patric Mercer was suspended| dataset's label is wrong|4 |no | misread (entry 4) |
+| 3 |Spawn, a fictional character | Wikipedia missing or wrong|3 |yes | wrong page (entry 5) |
+| 4 | No. 11 Squadron RAAF| Wikipedia missing or wrong| 2 |yes| Wikipedia is missing or wrong (entry 2) |
+| 5 | CamCutter was first revealed |quit too early|2 |yes | forced a verdict (entry 3) |
+| 6 | Moonwalk is a 1988 autobiography|dataset's label is wrong | 4|no | the dataset's label is wrong (entries 3 and 4) |
+| 7 | the people who migrated|Wikipedia missing or wrong |2 |yes | wrong page (entry 5) |
+| 8 |The main character portrayed |misread (i think) | 5 |yes | misread (entry 5) |
 
 
 
