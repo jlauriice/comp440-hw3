@@ -3,7 +3,7 @@
   "title": "Sort the failures",
   "session_id": null,
   "conversations": [],
-  "complete": false,
+  "complete": true,
   "checkpoints": [
     {
       "text": "You have labeled each of the eight failures in your table, with the entry of the trace that shows it and whether the dataset's label is right",
@@ -19,7 +19,7 @@
     },
     {
       "text": "Your answers are in WRITEUP.md",
-      "reached": false
+      "reached": true
     }
   ],
   "answers": [
@@ -35,8 +35,8 @@
     },
     {
       "question": "Which kind of failure was most common? If no kind repeats, say which failure you will aim at in 3b, and why.",
-      "answer": "",
-      "written_by": null
+      "answer": "Even though data label is wrong and wikipedia missing are most common (tied in number) I will aim at the quit too early because of the idea I just had in 3a where maybe that design to begin with forces the agent to quit early. There may be a way to teach the agent to check more carefully first without it counting towards the lookup budget?",
+      "written_by": "the student"
     }
   ],
   "record": [
@@ -51,7 +51,8 @@
       "kind": "mark",
       "reached": [
         "You have labeled each of the eight failures in your table, with the entry of the trace that shows it and whether the dataset's label is right",
-        "Claude's labels are in the last column of your table"
+        "Claude's labels are in the last column of your table",
+        "Your answers are in WRITEUP.md"
       ],
       "time": "2026-12-08T20:08:16-06:00"
     }

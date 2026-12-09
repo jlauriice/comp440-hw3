@@ -246,7 +246,7 @@ Where did you and Claude disagree, and who do you think is right?
 
 Which kind of failure was most common? If no kind repeats, say which failure you will aim at in 3b, and why.
 
->
+> Even though data label is wrong and wikipedia missing are most common (tied in number) I will aim at the quit too early because of the idea I just had in 3a where maybe that design to begin with forces the agent to quit early. There may be a way to teach the agent to check more carefully first without it counting towards the lookup budget? 
 
 ## 3b. Make one change
 
