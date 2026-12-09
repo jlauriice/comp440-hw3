@@ -25,8 +25,8 @@
   "answers": [
     {
       "question": "What did you change, and why did you expect it to help?",
-      "answer": "",
-      "written_by": null
+      "answer": "With the hopes of fixing the problem of the agent quitting too early, I raised the floor to 6 claims instead of the",
+      "written_by": "the student"
     },
     {
       "question": "How many of your evaluation claims did the agent match before the change and after it? Which of your failures from 3a now match?",
