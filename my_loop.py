@@ -118,19 +118,26 @@ def run_agent(claim, client=None, max_steps=None, lookup=run_tool):
         max_steps = lookup_budget(claim)
     reminded = False   # whether the last reply had no tool call and got a reminder
     out_of_steps_sent = False   # whether an earlier turn sent OUT_OF_STEPS
+    # Before the loop starts repeating: set the count of input and output tokens to zero.
+    tokens = {"input": 0, "output": 0}
     while True:
         # Rule 1: ask the model, and keep its reply in the conversation.
         reply = client.messages.create(model=MODEL, max_tokens=16000, system=system,
                                        tools=TOOLS, messages=messages)
+        # Right after the loop asks the model: add the reply's input and output tokens to the
+        # running count.
+        tokens["input"] += reply.usage.input_tokens
+        tokens["output"] += reply.usage.output_tokens
         messages.append({"role": "assistant", "content": reply.content})
         calls = [block for block in reply.content if block.type == "tool_use"]
 
+        # At every stop: return the token count along with the answer or no verdict.
         # Rule 6: stop if the model refuses; remind it once if it stops calling tools.
         if reply.stop_reason == "refusal":
-            return finish(claim, None, [], DECLINED, trace, steps)
+            return finish(claim, None, [], DECLINED, trace, steps, tokens)
         if not calls:
             if reminded:
-                return finish(claim, None, [], NO_ANSWER, trace, steps)
+                return finish(claim, None, [], NO_ANSWER, trace, steps, tokens)
             trace.append({"tool": "(reminder)", "input": {}, "result": REMINDED})
             messages.append({"role": "user", "content": REMINDER})
             reminded = True
@@ -147,19 +154,19 @@ def run_agent(claim, client=None, max_steps=None, lookup=run_tool):
                 if problem is None:
                     trace.append({"tool": call.name, "input": call.input, "result": ACCEPTED})
                     return finish(claim, answer["verdict"], answer["evidence"],
-                                  answer["explanation"], trace, steps)
+                                  answer["explanation"], trace, steps, tokens)
                 rejected += 1
                 note = REJECTED + problem
                 trace.append({"tool": call.name, "input": call.input, "result": note})
                 if rejected >= MAX_REJECTED:
                     return finish(claim, None, [], REJECTED_TOO_OFTEN.format(n=rejected),
-                                  trace, steps)
+                                  trace, steps, tokens)
                 results.append({"type": "tool_result", "tool_use_id": call.id, "content": note})
             else:
                 # Rule 5: no lookup once the budget is used up; stop if the model asks again.
                 if steps >= max_steps:
                     if out_of_steps_sent:
-                        return finish(claim, None, [], RAN_OUT, trace, steps)
+                        return finish(claim, None, [], RAN_OUT, trace, steps, tokens)
                     error = OUT_OF_STEPS.format(n=max_steps)
                     trace.append({"tool": call.name, "input": call.input, "result": error})
                     results.append({"type": "tool_result", "tool_use_id": call.id,

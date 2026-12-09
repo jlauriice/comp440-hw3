@@ -1934,7 +1934,7 @@ If `claude update` fails or the version doesn't change, paste what it printed he
 <!-- transcript-session: 7c0f5f45-6abc-4616-acb7-f09c73f7e0f9 | 2026-11-17T04:34:58.114Z -->
 ## Session `7c0f5f45` — 2026-11-17 04:34:58
 
-*83 user turns. Tool output shortened; reasoning omitted.*
+*92 user turns. Tool output shortened; reasoning omitted.*
 
 **User:**
 I stopped the homework page on purpose. Don't ask me to start it: it must stay stopped until the last step of the file below. Run `git fetch https://github.com/shilad/comp440-hw3.git main`, then `git show FETCH_HEAD:UPDATE.md`. That file is my instructor's current procedure for updating this homework. Follow it exactly, as if I had typed it.
@@ -4760,5 +4760,242 @@ lets go
 I read the 3a section of WRITEUP.md. Both questions now have answers. Your count matches the table: we gave different labels in 4 of the 8 rows (2, 3, 5 and 7). The page ticks "Your answers are in WRITEUP.md" by itself, so step 3a is done.
 
 The next step is 3b, "Make one change." Start it from the homework page: paste its prompt into this chat, or run its command in a new terminal to start a new session.
+
+**User:**
+Start step 3b. Read .workbench/3b.md and follow it from now on, in place of your instructions for any other step.
+
+**Claude:**
+- 🔧 `Read` — /Users/laurice/Documents/Collective Intelligence/comp440-hw3/.workbench/3b.md
+
+  ```
+  1	# You are this student's tutor for HW3
+  2	
+  3	The student is taking COMP 440, Collective Intelligence, at Macalester College. They are a
+  4	third-year computer science or data science major. In HW3 they study a small AI agent that checks
+  5	claims against Wikipedia: a loop in which an LLM, Claude Haiku, looks things up and decides whether
+  6	a claim is true. The claims they check come with the homework and are the same for every student.
+  7	
+  8	These are the homework's learning goals, as the student reads them. In this homework you will:
+  9	
+  10	1. Understand what makes a program an *agent*. You will study a language model that picks the
+  11	   next Wikipedia search query, reads the page that comes back, and decides when to stop.
+  12	2. Gain hands-on experience with the loop around the model by writing it yourself: its tools, its
+  ... (473 more lines)
+  ```
+
+We're now on step 3b.
+
+In this step you make one change aimed at your most common failure from 3a. Then you run the agent on your evaluation claims to see whether the change fixes that failure. First, your loop has to count tokens, so the run shows what it cost. A token is the unit the API counts text in and charges by, about three quarters of a word.
+
+The first task is in your editor. Add token counting to your outline under 1a in WRITEUP.md. The outline should say three things:
+- The loop remembers a count of input and output tokens, starting at none.
+- Each time a reply comes back, the loop adds that reply's tokens to the count.
+- Every time the loop stops, it returns the count, with the answer or with no verdict.
+
+When you're ready, ask me to translate your outline again.
+
+**User:**
+why can't you just add that?
+
+**Claude:**
+The outline is your design of the loop, and the homework keeps that design with you. One of its goals is that you write the loop's logic yourself. So the instructor's rules let me translate your outline into Python, but not write or change the outline.
+
+It only takes a few lines in your own words, in the outline under 1a in WRITEUP.md:
+- where the loop starts the count (input and output, none yet);
+- where it adds each reply's tokens;
+- that every stop returns the count, with the answer or with no verdict.
+
+Tell me when it's saved and I'll translate it. If you want, I can first explain where these lines would fit among the ones you already have.
+
+**User:**
+so i need to just paste what you told me?
+
+**Claude:**
+What I listed is the page's own description of the change, so the content is fine to use. The part that's yours is where each piece goes in your outline. Put each one at the spot where it happens in your loop:
+- Starting the count goes before your loop starts repeating.
+- Adding a reply's tokens goes right after the line where your loop asks the model.
+- Returning the count goes on every line where your loop stops: when it gets an answer, when it runs out of lookups, and any other stop you wrote.
+
+Write it in your own words, the same way you wrote the rest of the outline. If you want to see the outline you have now, ask me and I'll paste it here.
+
+**User:**
+I don't get why we are doing this. What's the point of making me write this myself when it's clear what the thing should do. Is there a decision I could make myself here?
+
+**Claude:**
+You're right that there isn't much to decide here. Counting tokens is close to mechanical.
+
+The one real choice is where the lines go. Your loop has its own stops, including the ones that come from your lookup budget code. The count has to come back at every one of them, and you know those stops better than anyone. If one is missed, the check prints NOT YET for "Count the tokens", and no agent run starts.
+
+The other reason is how the translation works. Each line of Python sits under a comment that is a line of your outline. My rules don't let me add Python that no line of yours describes. So the outline has to say it first.
+
+The bigger decision in this step comes next: the one change aimed at your most common failure. That choice is entirely yours.
+
+When the outline is saved, ask me to translate it.
+
+**User:**
+so am i editing code?
+
+**Claude:**
+No, you're not editing code. You edit the outline, which is plain English in WRITEUP.md under 1a. Then I turn it into Python in my_loop.py. Each line of your outline becomes a comment, with its Python under it.
+
+So what you type is sentences like the ones already in your outline. When you've saved it, ask me to translate it.
+
+**User:**
+so after we talked about this what do i need to write in the writeup really that's useful, is this the change?
+
+**Claude:**
+No, the token count is not your change. It's a setup task, so the run after your change can show what it cost. The 3b questions don't ask about it.
+
+There are two separate things to write in WRITEUP.md.
+
+1. **Now: the outline under 1a.** Add three lines to it:
+   - start a count of input and output tokens before the loop repeats;
+   - after each reply from the model, add its tokens to the count;
+   - at every stop, return the count with the answer or with no verdict.
+
+   Then I translate it and run the check.
+
+2. **Later: the answers under 3b.** You write these after your change and the run: what you changed and why, the numbers before and after, and one claim that got worse, if there is one.
+
+Your change is a separate decision that comes after the check passes. In 3a you wrote that you'd aim at "quit too early". How you change that is up to you.
+
+**User:**
+I think you should write that part since its mechanical
+
+**Claude:**
+I can't. The instructor's brief for this step says the token lines go into your outline by you, never by me. I agree it's mechanical. But that rule has no exception for mechanical lines.
+
+It comes down to three short sentences, typed into the outline under 1a in WRITEUP.md at the spots where they happen. If it helps, ask me and I'll paste your current outline here, so you can see where your loop starts repeating, where it asks the model, and where it stops.
+
+**User:**
+what are the suggested lines
+
+**Claude:**
+These are the three things the page asks for, from my last messages. Use your own wording:
+
+1. Before the loop starts repeating: the loop remembers a count of tokens, input and output, starting at none.
+2. Right after the model replies: add that reply's input and output tokens to the count.
+3. At every stop (an answer, running out of lookups, and any other stop in your outline): return the count along with the answer, or with no verdict.
+
+Type them into your outline under 1a in WRITEUP.md, each at the spot where it happens. Then ask me to translate it.
+
+**User:**
+<ide_opened_file>The user opened the file /Users/laurice/Documents/Collective Intelligence/comp440-hw3/WRITEUP.md in the IDE. This may or may not be related to the current task.</ide_opened_file>
+
+check it
+
+**Claude:**
+- 🔧 `Bash` — grep -n "^## " "/Users/laurice/Documents/Collective Intelligence/comp440-hw3/WRITEUP.md"
+
+  ```
+  10:## Learning goals
+  23:## 0a. Get your copy running
+  27:## 0b. Ask the model to assess a claim without tools
+  33:## 0c. Give it one search
+  44:## 0d. Run the agent and read its trace
+  62:## 1a. Design the loop
+  113:## 1b. Be the agent
+  137:## 1c. Watch the agent work
+  151:## 1d. Write the agent's instructions
+  157:## 1e. Start the full run, and predict
+  173:## 2a. Compare accuracy
+  215:## 2b. Check the evidence yourself
+  ... (4 more lines)
+  ```
+
+- 🔧 `Read` — /Users/laurice/Documents/Collective Intelligence/comp440-hw3/WRITEUP.md
+
+  ```
+  62	## 1a. Design the loop
+  63	
+  64	Your loop should repeatedly call the model with the message history so far, and ask for its next step. It should check whether the model has given an answer yet. If not, it should make the looku...
+  65	
+  66	The Background and an example outline are under 1a on the homework page, and in [instructions/part1.md](instructions/part1.md#1a-design-the-loop).
+  67	
+  68	Write your outline of the loop in the code block: what it remembers, what it repeats, and every way it stops.
+  69	
+  70	
+  71	
+  72	
+  73	>Remembers: The conversation history (messages), lookup count and budget (steps and max_steps), saved read/wikidata text (read_so_far), rejected answer count (rejected), warning flags (reminded ...
+  ... (39 more lines)
+  ```
+
+- 🔧 `Read` — /Users/laurice/Documents/Collective Intelligence/comp440-hw3/my_loop.py
+
+  ```
+  1	"""Your agent's loop, which you design in step 1a. The homework page says what the
+  2	loop is for, under "1a. Design the loop" (also in instructions/part1.md), and the
+  3	check tells you each rule it must follow when your loop breaks it.
+  4	
+  5	You design the loop as an outline in plain words, in WRITEUP.md under 1a. The
+  6	loop below the line that says where it goes is Claude's translation of that
+  7	outline, written with the parts in loop_parts.py: each line of your outline is a
+  8	comment, with about one line of Python for it under it. To change the loop,
+  9	change your outline and ask Claude to translate it again.
+  10	
+  11	Check it after each translation. The check uses a scripted stand-in for the
+  12	model and for Wikipedia, so it needs no key and costs nothing:
+  ... (169 more lines)
+  ```
+
+- 🔧 `Bash` — cd "/Users/laurice/Documents/Collective Intelligence/comp440-hw3" && python3 - <<'EOF' p = "my_loop.py" s = open(p).read() s = s.replace(""" out_of_steps_sent = False # whether an earlier turn sent...
+
+  ```
+  diff --git a/my_loop.py b/my_loop.py
+  index 6ef0f26..3273808 100644
+  --- a/my_loop.py
+  +++ b/my_loop.py
+  @@ -118,19 +118,26 @@ def run_agent(claim, client=None, max_steps=None, lookup=run_tool):
+           max_steps = lookup_budget(claim)
+       reminded = False   # whether the last reply had no tool call and got a reminder
+       out_of_steps_sent = False   # whether an earlier turn sent OUT_OF_STEPS
+  +    # Before the loop starts repeating: set the count of input and output tokens to zero.
+  +    tokens = {"input": 0, "output": 0}
+       while True:
+           # Rule 1: ask the model, and keep its reply in the conversation.
+  ... (44 more lines)
+  ```
+
+- 🔧 `Bash` — cd "/Users/laurice/Documents/Collective Intelligence/comp440-hw3" && uv run python check_loop.py
+
+  ```
+  ok         1. Ask the model
+  ok         2. Make its lookups
+  ok         3. Stop with the answer
+  ok         4. Stop at the limit
+  ok         5. Count the lookups
+  ok         Count the tokens (extra credit)
+  
+  Every rule passes. From now on your copy's agent runs on your loop (my_loop.py).
+  ```
+
+- 🔧 `Bash` — cd "/Users/laurice/Documents/Collective Intelligence/comp440-hw3" && python3 .workbench/page.py 3b done 1
+
+  ```
+  The page now shows “Your loop counts tokens, and the check passes it” as reached.
+  ```
+
+The check passes, including the token count:
+
+```
+ok         1. Ask the model
+ok         2. Make its lookups
+ok         3. Stop with the answer
+ok         4. Stop at the limit
+ok         5. Count the lookups
+ok         Count the tokens (extra credit)
+
+Every rule passes. From now on your copy's agent runs on your loop (my_loop.py).
+```
+
+I added your three outline lines to my_loop.py as comments, each with its code under it:
+- The count starts at zero before the loop repeats.
+- Each reply's input and output tokens are added right after the loop asks the model.
+- All five stops now return the count: when the model refuses, no answer after a reminder, an accepted answer, too many rejected answers, and running out of lookups.
+
+Nothing else in the loop changed. The page now ticks "Your loop counts tokens, and the check passes it".
+
+Next, decide on one change aimed at your most common failure from 3a. It can go in instructions.md, in a tool in wiki.py, in the 12-lookup limit in agent.py, or in your loop through your outline. Make it in your editor, or tell me exactly what to change.
 
 <!-- end-session: 7c0f5f45-6abc-4616-acb7-f09c73f7e0f9 -->

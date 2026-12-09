@@ -19,6 +19,10 @@
     {
       "text": "Your answers are in WRITEUP.md",
       "reached": true
+    },
+    {
+      "text": "Your answers in WRITEUP.md",
+      "reached": true
     }
   ],
   "answers": [
@@ -30,6 +34,36 @@
     {
       "question": "List each thing your loop remembers from one turn to the next, and say what would go wrong without it.",
       "answer": "Without messages, the model would most likely forget the claim and repeat the same searches forever. \n\nWithout steps and max_steps, the loop could never enforce the all important lookup limit. \n\nWithout read_so_far, it could not verify whether the model's quoted evidence came from an actual page or not. \n\nWithout rejected, reminded, and out_of_steps_sent, a stuck model would keep getting the same warnings indefinitely instead of stopping.",
+      "written_by": "the student"
+    },
+    {
+      "question": "Addition for Q3:",
+      "answer": "Before the loop starts repeating:",
+      "written_by": "the student"
+    },
+    {
+      "question": "Answer",
+      "answer": "Set the count of input and output tokens to zero.",
+      "written_by": "the student"
+    },
+    {
+      "question": "Answer (2)",
+      "answer": "Right after the loop asks the model:",
+      "written_by": "the student"
+    },
+    {
+      "question": "Answer (3)",
+      "answer": "Add the reply's input and output tokens to the running count.",
+      "written_by": "the student"
+    },
+    {
+      "question": "Answer (4)",
+      "answer": "At every stop (when returning an answer, running out of lookups, or any other stop):",
+      "written_by": "the student"
+    },
+    {
+      "question": "Answer (5)",
+      "answer": "Return the token count along with the answer or no verdict.",
       "written_by": "the student"
     },
     {

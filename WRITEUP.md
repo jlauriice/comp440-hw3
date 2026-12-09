@@ -87,6 +87,20 @@ List each thing your loop remembers from one turn to the next, and say what woul
 >Without read_so_far, it could not verify whether the model's quoted evidence came from an actual page or not. 
 >
 >Without rejected, reminded, and out_of_steps_sent, a stuck model would keep getting the same warnings indefinitely instead of stopping. 
+
+Addition for Q3: 
+
+>Before the loop starts repeating:
+
+>Set the count of input and output tokens to zero.
+
+>Right after the loop asks the model:
+
+>Add the reply's input and output tokens to the running count.
+
+>At every stop (when returning an answer, running out of lookups, or any other stop):
+
+>Return the token count along with the answer or no verdict.
  
 
 
