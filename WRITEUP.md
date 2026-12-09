@@ -294,7 +294,9 @@ What did your claims show you about Wikipedia as a source? Where it was thin or 
 
 Your numbers rest on 100 claims. Which of your conclusions would you trust on another 100 claims, which might be chance, and what would you measure to find out?
 
+>On a different set of 100 claims, I'd still trust the big gaps: the agent beating one-search overall (68% vs. 51%), one search basically never finding enough proof to mark claims supported (2% vs. 54%), and the agent taking about double the time and lookups.
 >
+>The smaller differences—like dropping 5 claims from Part 2 to Part 3 (68% to 63%), no-tools beating one-search (60% vs. 51%), or the 3-article claims scoring way higher than 4-article ones (81.8% vs. 60.6%)—could honestly just be luck or weird dataset labels when you're only looking at 30 to 50 claims at a time. To be sure, I'd run the same setup on a much bigger batch (like 500+ claims), run it a few times to see how much the scores bounce around, and check whether the quotes actually match the verdict rather than just relying on the dataset label
 
 ## Answers to questions the update removed
 
