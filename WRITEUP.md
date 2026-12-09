@@ -270,7 +270,7 @@ What did you change, and why did you expect it to help?
 
 How many of your evaluation claims did the agent match before the change and after it? Which of your failures from 3a now match?
 
-> It overall actually performed worse. It matched 68 before and 63 after the change, meaning it dropped by 5 overall even though average lookups raised slightly from 4.6 to 4.9. None of the 8 
+> It overall actually performed worse. It matched 68 before and 63 after the change, meaning it dropped by 5 overall even though average lookups raised slightly from 4.6 to 4.9. None of the 8 failures listed in the table above now match sadly. But I noticed one that wasn't in the table that flipped to become a match. 
 
 Quote one claim the agent matched before the change and not after it, if there is one, and say what you think happened. If there is none, say so.
 
