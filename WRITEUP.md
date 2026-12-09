@@ -270,7 +270,7 @@ What did you change, and why did you expect it to help?
 
 How many of your evaluation claims did the agent match before the change and after it? Which of your failures from 3a now match?
 
->
+> It overall actually performed worse. It matched 68 before and 63 after the change, meaning it go
 
 Quote one claim the agent matched before the change and not after it, if there is one, and say what you think happened. If there is none, say so.
 
