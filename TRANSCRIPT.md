@@ -1934,7 +1934,7 @@ If `claude update` fails or the version doesn't change, paste what it printed he
 <!-- transcript-session: 7c0f5f45-6abc-4616-acb7-f09c73f7e0f9 | 2026-11-17T04:34:58.114Z -->
 ## Session `7c0f5f45` — 2026-11-17 04:34:58
 
-*121 user turns. Tool output shortened; reasoning omitted.*
+*124 user turns. Tool output shortened; reasoning omitted.*
 
 **User:**
 I stopped the homework page on purpose. Don't ask me to start it: it must stay stopped until the last step of the file below. Run `git fetch https://github.com/shilad/comp440-hw3.git main`, then `git show FETCH_HEAD:UPDATE.md`. That file is my instructor's current procedure for updating this homework. Follow it exactly, as if I had typed it.
@@ -6327,5 +6327,140 @@ What changed:
 - **my_loop.py:** BigQuote results now go into `read_so_far`, so quotes from them pass the quote check. Each BigQuote call counts as a lookup.
 
 One open question. The `answer` tool's description still tells the model that evidence must be copied "from a read() or wikidata() result". The quote check accepts BigQuote text now, but the model is never told it may quote it. Do you want that description changed to name BigQuote too, and if so, in what words?
+
+**User:**
+yes, say evidence can come from BigQuote too
+
+**Claude:**
+- 🔧 `Edit` — /Users/laurice/Documents/Collective Intelligence/comp440-hw3/agent.py
+
+  ```
+  The file /Users/laurice/Documents/Collective Intelligence/comp440-hw3/agent.py has been updated successfully.
+  ```
+
+- 🔧 `Bash` — cd "/Users/laurice/Documents/Collective Intelligence/comp440-hw3" && git diff agent.py && uv run python check_loop.py
+
+  ```
+  diff --git a/agent.py b/agent.py
+  index d0cc774..a2ad1a2 100644
+  --- a/agent.py
+  +++ b/agent.py
+  @@ -83,7 +83,8 @@ TOOLS = [
+           "name": "answer",
+           "description": ("Give your final verdict and end the check. A verdict of supported or "
+                           "refuted needs at least one evidence item. Each evidence item must be "
+  -                        "copied word for word from a read() or wikidata() result in this check."),
+  +                        "copied word for word from a read(), wikidata() or BigQuote() result in "
+  +                        "this check."),
+           "input_schema": {
+  ... (10 more lines)
+  ```
+
+The `answer` description now names BigQuote too, and the check still passes:
+
+```
+-                        "copied word for word from a read() or wikidata() result in this check."),
++                        "copied word for word from a read(), wikidata() or BigQuote() result in "
++                        "this check."),
+```
+
+```
+ok         1. Ask the model
+ok         2. Make its lookups
+ok         3. Stop with the answer
+ok         4. Stop at the limit
+ok         5. Count the lookups
+ok         Count the tokens (extra credit)
+
+Every rule passes. From now on your copy's agent runs on your loop (my_loop.py).
+```
+
+Next, the README says to run the agent on your evaluation claims again. Give the run a new folder, so it doesn't mix with runs/part2 or runs/part3/after. For example, in a terminal tab of your own, in the homework's folder:
+
+```
+uv run python evaluate.py data/eval.jsonl --methods agent --out runs/extra/bigquote
+```
+
+Expect about 6 minutes and about 21 cents, maybe more if the agent uses BigQuote a lot. Don't change any code until it ends. Then you can compare it with runs/part3/after in the results viewer, under "Compare two runs".
+
+**User:**
+can you run it
+
+**Claude:**
+- 🔧 `Bash` — cd "/Users/laurice/Documents/Collective Intelligence/comp440-hw3" && uv run python evaluate.py data/eval.jsonl --methods agent --out runs/extra/bigquote
+
+  ```
+  Command running in background with ID: bb803drsc. Output is being written to: /private/tmp/claude-501/-Users-laurice-Documents-Collective-Intelligence-comp440-hw3/7c0f5f45-6abc-4616-acb7-f09c73f7e0...
+  Session cwd remains /Users/laurice/Documents/Collective Intelligence/comp440-hw3; directory changes made by the backgrounded command do not apply to subsequent commands.
+  ```
+
+I started the run in the background, with its results going to runs/extra/bigquote. It takes about 6 minutes and costs about 21 cents, maybe more if the agent uses BigQuote a lot. It stops if this session closes. If that happens, run the same command in your own terminal tab and it picks up where it left off.
+
+Don't change agent.py, wiki.py, my_loop.py or instructions.md until it ends. I'll paste the full output here when it finishes.
+
+**User:**
+<task-notification>
+<task-id>bb803drsc</task-id>
+<tool-use-id>toolu_01YKjttDg78aSbY6zX1TrpQk</tool-use-id>
+<output-file>/private/tmp/claude-501/-Users-laurice-Documents-Collective-Intelligence-comp440-hw3/7c0f5f45-6abc-4616-acb7-f09c73f7e0f9/tasks/bb803drsc.output</output-file>
+<status>completed</status>
+<summary>Background command "Run the agent with BigQuote on the 100 evaluation claims" completed (exit code 0)</summary>
+</task-notification>
+
+**Claude:**
+- 🔧 `Bash` — cat "/private/tmp/claude-501/-Users-laurice-Documents-Collective-Intelligence-comp440-hw3/7c0f5f45-6abc-4616-acb7-f09c73f7e0f9/tasks/bb803drsc.output"
+
+  ```
+  Agent loop: yours (my_loop.py)
+  agent: 0 already done, running 100
+  agent: 10 of 100 done, 1 min so far
+  agent: 20 of 100 done, 1 min so far
+  agent: 30 of 100 done, 2 min so far
+  agent: 40 of 100 done, 2 min so far
+  agent: 50 of 100 done, 3 min so far
+  agent: 60 of 100 done, 3 min so far
+  agent: 70 of 100 done, 4 min so far
+  agent: 80 of 100 done, 4 min so far
+  agent: 90 of 100 done, 5 min so far
+  agent: 100 of 100 done, 5 min so far
+  ... (18 more lines)
+  ```
+
+The run finished with no errors. This is everything it printed:
+
+```
+Agent loop: yours (my_loop.py)
+agent: 0 already done, running 100
+agent: 10 of 100 done, 1 min so far
+agent: 20 of 100 done, 1 min so far
+agent: 30 of 100 done, 2 min so far
+agent: 40 of 100 done, 2 min so far
+agent: 50 of 100 done, 3 min so far
+agent: 60 of 100 done, 3 min so far
+agent: 70 of 100 done, 4 min so far
+agent: 80 of 100 done, 4 min so far
+agent: 90 of 100 done, 5 min so far
+agent: 100 of 100 done, 5 min so far
+
+Share of claims where the verdict matched the label:
+
+                             agent
+HoVer, 2 articles         21/34   
+HoVer, 3 articles         26/33   
+HoVer, 4 articles         21/33   
+All                       68/100  
+
+HoVer, supported          29/50   
+HoVer, not supported      39/50   
+
+Average per claim:
+
+                         lookups   seconds    tokens      cost
+agent                        4.8       9.0     15752    0.0021
+```
+
+All 100 claims are saved in runs/extra/bigquote. The tables don't show how often the agent called BigQuote. To see that, read the traces in the results viewer: "Results" at the top of the homework page. "Compare two runs" can put this run beside runs/part3/after.
+
+For the write-up, the README asks for this one under `## Extra credit` in WRITEUP.md: when do the two sources disagree, and how should the agent decide which to believe? You type that in your editor.
 
 <!-- end-session: 7c0f5f45-6abc-4616-acb7-f09c73f7e0f9 -->

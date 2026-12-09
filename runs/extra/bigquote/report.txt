@@ -1,0 +1,15 @@
+Share of claims where the verdict matched the label:
+
+                             agent
+HoVer, 2 articles         21/34   
+HoVer, 3 articles         26/33   
+HoVer, 4 articles         21/33   
+All                       68/100  
+
+HoVer, supported          29/50   
+HoVer, not supported      39/50   
+
+Average per claim:
+
+                         lookups   seconds    tokens      cost
+agent                        4.8       9.0     15752    0.0021

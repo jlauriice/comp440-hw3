@@ -83,7 +83,8 @@ TOOLS = [
         "name": "answer",
         "description": ("Give your final verdict and end the check. A verdict of supported or "
                         "refuted needs at least one evidence item. Each evidence item must be "
-                        "copied word for word from a read() or wikidata() result in this check."),
+                        "copied word for word from a read(), wikidata() or BigQuote() result in "
+                        "this check."),
         "input_schema": {
             "type": "object",
             "properties": {
