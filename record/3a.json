@@ -30,8 +30,8 @@
     },
     {
       "question": "Where did you and Claude disagree, and who do you think is right?",
-      "answer": "",
-      "written_by": null
+      "answer": "We disagreed on 4 of the 8, (2,3,5and 7)",
+      "written_by": "the student"
     },
     {
       "question": "Which kind of failure was most common? If no kind repeats, say which failure you will aim at in 3b, and why.",

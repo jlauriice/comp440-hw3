@@ -239,7 +239,7 @@ Fill in one row for each of the first eight failures in your full run, rows 1 to
 
 Where did you and Claude disagree, and who do you think is right?
 
->
+> We disagreed on 4 of the 8, (2,3,5and 7)
 
 Which kind of failure was most common? If no kind repeats, say which failure you will aim at in 3b, and why.
 
