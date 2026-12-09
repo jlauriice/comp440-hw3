@@ -311,7 +311,7 @@ Two claims where the agent's quoted evidence supports its verdict and today's Wi
 
 What does this tell you about using a fixed dataset to judge a system that reads a live source?
 
-> 
+> Using a fixed 2017 dataset to grade an agent that reads live Wikipedia mixes up real agent mistakes with pages that have simply changed since 2017. When editors delete articles, cut out trivia, or rewrite sentences over the years, the agent gets marked wrong even when it accurately reports what Wikipedia says today. So raw accuracy against an old dataset makes the agent look worse than it really is unless you also check whether its quotes actually back up its answer.
 
 ## Answers to questions the update removed
 
