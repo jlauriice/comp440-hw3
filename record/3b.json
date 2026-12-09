@@ -15,7 +15,7 @@
     },
     {
       "text": "The agent's run on your evaluation claims, with your change, is finished",
-      "reached": false
+      "reached": true
     },
     {
       "text": "Your answers are in WRITEUP.md",
@@ -44,7 +44,8 @@
       "kind": "mark",
       "reached": [
         "Your loop counts tokens, and the check passes it",
-        "You have made one change"
+        "You have made one change",
+        "The agent's run on your evaluation claims, with your change, is finished"
       ],
       "time": "2026-12-08T21:53:06-06:00"
     }
