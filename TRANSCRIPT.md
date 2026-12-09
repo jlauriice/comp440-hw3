@@ -1934,7 +1934,7 @@ If `claude update` fails or the version doesn't change, paste what it printed he
 <!-- transcript-session: 7c0f5f45-6abc-4616-acb7-f09c73f7e0f9 | 2026-11-17T04:34:58.114Z -->
 ## Session `7c0f5f45` — 2026-11-17 04:34:58
 
-*124 user turns. Tool output shortened; reasoning omitted.*
+*127 user turns. Tool output shortened; reasoning omitted.*
 
 **User:**
 I stopped the homework page on purpose. Don't ask me to start it: it must stay stopped until the last step of the file below. Run `git fetch https://github.com/shilad/comp440-hw3.git main`, then `git show FETCH_HEAD:UPDATE.md`. That file is my instructor's current procedure for updating this homework. Follow it exactly, as if I had typed it.
@@ -6462,5 +6462,102 @@ agent                        4.8       9.0     15752    0.0021
 All 100 claims are saved in runs/extra/bigquote. The tables don't show how often the agent called BigQuote. To see that, read the traces in the results viewer: "Results" at the top of the homework page. "Compare two runs" can put this run beside runs/part3/after.
 
 For the write-up, the README asks for this one under `## Extra credit` in WRITEUP.md: when do the two sources disagree, and how should the agent decide which to believe? You type that in your editor.
+
+**User:**
+how many times did it use BigQuote
+
+**Claude:**
+- 🔧 `Bash` — cd "/Users/laurice/Documents/Collective Intelligence/comp440-hw3" && grep -c "\"tool\": \"BigQuote\"" runs/extra/bigquote/agent.jsonl
+
+  ```
+  0
+  ```
+
+- 🔧 `Bash` — cd "/Users/laurice/Documents/Collective Intelligence/comp440-hw3" && grep -c "BigQuote" runs/extra/bigquote/agent.jsonl
+
+  ```
+  0
+  ```
+
+- 🔧 `Bash` — cd "/Users/laurice/Documents/Collective Intelligence/comp440-hw3" && grep -c -i "bigquote\|wikiquote" instructions.md
+
+  ```
+  0
+  ```
+
+The agent never used BigQuote. I searched the saved results in runs/extra/bigquote/agent.jsonl:
+
+```
+$ grep -c "\"tool\": \"BigQuote\"" runs/extra/bigquote/agent.jsonl
+0
+$ grep -c "BigQuote" runs/extra/bigquote/agent.jsonl
+0
+```
+
+Each count is the number of claims whose saved result mentions BigQuote, and both are 0. So none of the 100 claims has a BigQuote call in its trace.
+
+Some facts that bear on this:
+- The model saw BigQuote in its tool list, with the description I wrote from your design.
+- [instructions.md](instructions.md), which the model reads before every claim, doesn't mention BigQuote or Wikiquote.
+- The model chooses its own tools, so a tool it's offered can go unused.
+
+That means this run's differences from runs/part3/after came from something other than BigQuote. The model doesn't give the same answer every time. What to do next, and what to write, is up to you.
+
+**User:**
+add a line to instructions.md telling it to use BigQuote
+
+**Claude:**
+For instructions.md I write exactly the words you give me, so I need the line itself. It's the text the model reads before every claim, and how it's worded affects when the model uses the tool. For example, it could say when to use BigQuote, or just that it exists.
+
+What should the line say, word for word?
+
+**User:**
+You also have `bigquote(title, section=None)`, which searches and reads pages from Wikiquote (`en.wikiquote.org`). Use it when a claim involves quotes, attributed sayings, films/books/shows, or when Wikipedia is missing a detail or disagrees with a famous attribution; you may quote text returned by `bigquote()` as evidence.
+
+**Claude:**
+- 🔧 `Bash` — cd "/Users/laurice/Documents/Collective Intelligence/comp440-hw3" && tail -5 instructions.md
+
+  ```
+  ## When to answer "doesn't say"
+  - If the initial Wikipedia article or section does not contain the needed detail and you still have enough lookups left, try one alternative search query or related entity page.
+  - If the detail is still missing after that backup check or  you are down to your last lookup and haven't found a clear lead answer "doesn't say". 
+  
+  - Never guess from outside memory or stretch a partial match to force a "supported" or "refuted" verdict.
+  ```
+
+- 🔧 `Bash` — cd "/Users/laurice/Documents/Collective Intelligence/comp440-hw3" && cat >> instructions.md <<'EOF' You also have `bigquote(title, section=None)`, which searches and reads pages from Wikiquote (`en...
+
+  ```
+  diff --git a/instructions.md b/instructions.md
+  index c965c94..98941eb 100644
+  --- a/instructions.md
+  +++ b/instructions.md
+  @@ -21,4 +21,5 @@ explanation.
+   - If the initial Wikipedia article or section does not contain the needed detail and you still have enough lookups left, try one alternative search query or related entity page.
+   - If the detail is still missing after that backup check or  you are down to your last lookup and haven't found a clear lead answer "doesn't say". 
+   
+  -- Never guess from outside memory or stretch a partial match to force a "supported" or "refuted" verdict.
+  \ No newline at end of file
+  +- Never guess from outside memory or stretch a partial match to force a "supported" or "refuted" verdict.
+  +You also have `bigquote(title, section=None)`, which searches and reads pages from Wikiquote (`en.wikiquote.org`). Use it when a claim involves quotes, attributed sayings, films/books/shows, or wh...
+  ```
+
+- 🔧 `Edit` — /Users/laurice/Documents/Collective Intelligence/comp440-hw3/instructions.md
+
+  ```
+  The file /Users/laurice/Documents/Collective Intelligence/comp440-hw3/instructions.md has been updated successfully.
+  ```
+
+Your line is now at the end of [instructions.md](instructions.md), word for word, after a blank line:
+
+```
++- Never guess from outside memory or stretch a partial match to force a "supported" or "refuted" verdict.
++
++You also have `bigquote(title, section=None)`, which searches and reads pages from Wikiquote (`en.wikiquote.org`). Use it when a claim involves quotes, attributed sayings, films/books/shows, or when Wikipedia is missing a detail or disagrees with a famous attribution; you may quote text returned by `bigquote()` as evidence.
+```
+
+One fact before you run it. The model sees the tool under the name **BigQuote**, with a capital B and Q. Your line calls it `bigquote()`, which is the Python function's name in wiki.py. The model has no tool called `bigquote`. If it calls that name, your loop returns "There is no tool called 'bigquote'." and counts it as a lookup.
+
+Do you want the line to keep `bigquote`, or should I change it to `BigQuote`?
 
 <!-- end-session: 7c0f5f45-6abc-4616-acb7-f09c73f7e0f9 -->

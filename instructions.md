@@ -22,3 +22,5 @@ explanation.
 - If the detail is still missing after that backup check or  you are down to your last lookup and haven't found a clear lead answer "doesn't say". 
 
 - Never guess from outside memory or stretch a partial match to force a "supported" or "refuted" verdict.
+
+You also have `bigquote(title, section=None)`, which searches and reads pages from Wikiquote (`en.wikiquote.org`). Use it when a claim involves quotes, attributed sayings, films/books/shows, or when Wikipedia is missing a detail or disagrees with a famous attribution; you may quote text returned by `bigquote()` as evidence.
