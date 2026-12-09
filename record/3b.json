@@ -25,7 +25,7 @@
   "answers": [
     {
       "question": "What did you change, and why did you expect it to help?",
-      "answer": "With the hopes of fixing the problem of the agent quitting too early, I raised the floor to 6 claims instead of the",
+      "answer": "With the hopes of fixing the problem of the agent quitting too early, I raised the minnimum lookup budget to 6 through adding an instruction to the agent to verify every entity, location, and qualifier using separate lookups before answering refuted or doesn't say.",
       "written_by": "the student"
     },
     {
