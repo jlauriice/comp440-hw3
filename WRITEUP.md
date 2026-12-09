@@ -240,6 +240,9 @@ Fill in one row for each of the first eight failures in your full run, rows 1 to
 Where did you and Claude disagree, and who do you think is right?
 
 > We disagreed on 4 of the 8, (2,3,5and 7) 
+>Row 2 (Patrick Mercer): I labeled it dataset's label is wrong since he resigned before the recommended suspension happened; Claude called it misread. I think I'm right because a recommended suspension isn't an actual suspension.
+>Rows 3 & 7: I said Wikipedia missing or wrong (Wikipedia removed the Spawn detail and deleted Tiantan Stadium); Claude said wrong page from the search outputs. I'm right since those facts no longer exist on Wikipedia.
+>Row 5: I said quit too early (didn't check Paradise/Winchester); Claude said forced a verdict (answered refuted with no contradiction). Claude is right—silence isn't refutation.
 
 Which kind of failure was most common? If no kind repeats, say which failure you will aim at in 3b, and why.
 
