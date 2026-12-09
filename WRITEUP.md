@@ -282,7 +282,9 @@ Quote one claim the agent matched before the change and not after it, if there i
 
 What does the agent's loop add over one search, what does it cost, and when would you not use an agent for a job like this? Use your numbers from Part 2 and Part 3.
 
+>The loop lets the agent connect evidence across multiple sources and self-correct when a first lookup misses, raising accuracy from 51% to 68% (and from 2% to 54% on supported claims).
 >
+>That flexibility costs roughly double the lookups (4.6–4.9 vs. 2.0) and time (7.7–9.3s vs. 4.4s) per claim in Part 3. I wouldn't use an agent for simple, single-lookup facts, high-volume tasks with tight latency or token budgets, or incomplete knowledge bases where extra searching just causes overthinking (which dropped accuracy to 63% in Part 3).
 
 What did your claims show you about Wikipedia as a source? Where it was thin or wrong, why might that be, given who writes it?
 

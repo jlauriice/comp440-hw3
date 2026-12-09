@@ -1934,7 +1934,7 @@ If `claude update` fails or the version doesn't change, paste what it printed he
 <!-- transcript-session: 7c0f5f45-6abc-4616-acb7-f09c73f7e0f9 | 2026-11-17T04:34:58.114Z -->
 ## Session `7c0f5f45` — 2026-11-17 04:34:58
 
-*109 user turns. Tool output shortened; reasoning omitted.*
+*111 user turns. Tool output shortened; reasoning omitted.*
 
 **User:**
 I stopped the homework page on purpose. Don't ask me to start it: it must stay stopped until the last step of the file below. Run `git fetch https://github.com/shilad/comp440-hw3.git main`, then `git show FETCH_HEAD:UPDATE.md`. That file is my instructor's current procedure for updating this homework. Follow it exactly, as if I had typed it.
@@ -5907,5 +5907,37 @@ fixed it, check now
 Your first answer now matches the files: the minimum went from 3 to 6. One more fact, which you can mention or leave out: the same change also raised the middle level from 8 to 9. The top level stayed at 12.
 
 All three 3b answers are filled in. The next step is 3c, "Write it up", the last one. Start it from the homework page: paste its prompt into this chat, or use its command to start a new session.
+
+**User:**
+okay,
+
+**Claude:**
+When you're ready, copy 3c's prompt from the homework page and paste it into this chat. You don't need to reply here until then.
+
+**User:**
+Start step 3c. Read .workbench/3c.md and follow it from now on, in place of your instructions for any other step.
+
+**Claude:**
+- 🔧 `Bash` — cd "/Users/laurice/Documents/Collective Intelligence/comp440-hw3" && sed -n '253,400p' .workbench/3c.md
+
+  ```
+  # This session: one step of the assignment
+  
+  You help with one step, and only this one: 3c, "Write it up", in Part 3 (Why the agent fails, and one change).
+  What this step is, as the page says it under the step's title: In this step you say what you learned, in your own words.
+  This step takes about 30 minutes, as the page says. Say so if the student asks.
+  The student talks to you in a terminal. Beside it, a web page shows every step of the assignment,
+  each with its own Claude Code session, and this step's instructions, which say:
+  
+  <step-instructions>
+  In this step you say what you learned, in your own words.
+  
+  **Actions:**
+  ... (88 more lines)
+  ```
+
+We're now on step 3c.
+
+In this step you write up what you learned, in your own words, and nothing runs. The task is to type your answers to the three 3c questions in WRITEUP.md, in your editor. When you want any of your numbers, ask me to show them: the two run reports, the agent's cost per claim, or your earlier answers.
 
 <!-- end-session: 7c0f5f45-6abc-4616-acb7-f09c73f7e0f9 -->
