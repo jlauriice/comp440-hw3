@@ -29,7 +29,7 @@ from agent import (ACCEPTED, DECLINED, INSTRUCTIONS, MAX_REJECTED, MAX_STEPS, MO
 from loop_parts import Conversation
 
 
-# ---- sorting a claim into a lookup budget: 12, 8 or 3 ----
+# ---- sorting a claim into a lookup budget: 12, 9 or 6 ----
 
 MONTHS = ["January", "February", "March", "April", "May", "June", "July", "August",
           "September", "October", "November", "December"]
@@ -87,15 +87,15 @@ def count_numbers(text):
 
 
 def lookup_budget(claim):
-    """12, 8 or 3 lookups, trying the hardest kind of claim first."""
+    """12, 9 or 6 lookups, trying the hardest kind of claim first."""
     words = len(claim.split())
     if (len(sentences(claim)) > 1 or words > 30
             or has_any(claim, CAUSAL) or has_any(claim, AGGREGATE)):
         return 12
     if (16 <= words <= 30 or count_numbers(claim) >= 2 or count_names(claim) >= 3
             or has_any(claim, JOINING) or has_any(claim, COMPARISON) or has_any(claim, RATE)):
-        return 8
-    return 3
+        return 9
+    return 6
 
 
 def run_agent(claim, client=None, max_steps=None, lookup=run_tool):

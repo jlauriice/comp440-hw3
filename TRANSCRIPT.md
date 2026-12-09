@@ -1934,7 +1934,7 @@ If `claude update` fails or the version doesn't change, paste what it printed he
 <!-- transcript-session: 7c0f5f45-6abc-4616-acb7-f09c73f7e0f9 | 2026-11-17T04:34:58.114Z -->
 ## Session `7c0f5f45` — 2026-11-17 04:34:58
 
-*101 user turns. Tool output shortened; reasoning omitted.*
+*106 user turns. Tool output shortened; reasoning omitted.*
 
 **User:**
 I stopped the homework page on purpose. Don't ask me to start it: it must stay stopped until the last step of the file below. Run `git fetch https://github.com/shilad/comp440-hw3.git main`, then `git show FETCH_HEAD:UPDATE.md`. That file is my instructor's current procedure for updating this homework. Follow it exactly, as if I had typed it.
@@ -5631,5 +5631,167 @@ Before I change `lookup_budget`, I need one detail from you. You wrote "6 (or 8)
 - **8:** claims get 12, 8 or 8 lookups, so the lowest level becomes the same as the middle one.
 
 Which number do you want for the minimum? After you answer, I'll make the change, run the check, and then start the run.
+
+**User:**
+6 9 or 12
+
+**Claude:**
+- 🔧 `Bash` — cd "/Users/laurice/Documents/Collective Intelligence/comp440-hw3" && python3 - <<'EOF' p = "my_loop.py" s = open(p).read() pairs = [ ("# ---- sorting a claim into a lookup budget: 12, 8 or 3 ----",...
+
+  ```
+  diff --git a/my_loop.py b/my_loop.py
+  index 3273808..20dadae 100644
+  --- a/my_loop.py
+  +++ b/my_loop.py
+  @@ -29,7 +29,7 @@ from agent import (ACCEPTED, DECLINED, INSTRUCTIONS, MAX_REJECTED, MAX_STEPS, MO
+   from loop_parts import Conversation
+   
+   
+  -# ---- sorting a claim into a lookup budget: 12, 8 or 3 ----
+  +# ---- sorting a claim into a lookup budget: 12, 9 or 6 ----
+   
+   MONTHS = ["January", "February", "March", "April", "May", "June", "July", "August",
+  ... (20 more lines)
+  ```
+
+- 🔧 `Bash` — cd "/Users/laurice/Documents/Collective Intelligence/comp440-hw3" && uv run python check_loop.py
+
+  ```
+  ok         1. Ask the model
+  ok         2. Make its lookups
+  ok         3. Stop with the answer
+  ok         4. Stop at the limit
+  ok         5. Count the lookups
+  ok         Count the tokens (extra credit)
+  
+  Every rule passes. From now on your copy's agent runs on your loop (my_loop.py).
+  ```
+
+- 🔧 `Bash` — cd "/Users/laurice/Documents/Collective Intelligence/comp440-hw3" && uv run python evaluate.py data/eval.jsonl --methods agent --out runs/part3/after
+
+  ```
+  Command running in background with ID: baqenoycu. Output is being written to: /private/tmp/claude-501/-Users-laurice-Documents-Collective-Intelligence-comp440-hw3/7c0f5f45-6abc-4616-acb7-f09c73f7e0...
+  Session cwd remains /Users/laurice/Documents/Collective Intelligence/comp440-hw3; directory changes made by the backgrounded command do not apply to subsequent commands.
+  ```
+
+I changed `lookup_budget` in my_loop.py so claims now get 12, 9 or 6 lookups instead of 12, 8 or 3. Nothing else in the loop changed. The check passes:
+
+```
+ok         1. Ask the model
+ok         2. Make its lookups
+ok         3. Stop with the answer
+ok         4. Stop at the limit
+ok         5. Count the lookups
+ok         Count the tokens (extra credit)
+
+Every rule passes. From now on your copy's agent runs on your loop (my_loop.py).
+```
+
+I started the run on your 100 evaluation claims in the background:
+
+```
+uv run python evaluate.py data/eval.jsonl --methods agent --out runs/part3/after
+```
+
+It takes about 6 minutes and costs about 21 cents. Higher budgets can make it a little slower and cost more. It stops if this session closes. If that happens, run the same command in your own terminal tab and it picks up where it left off. Don't edit my_loop.py or instructions.md until it finishes.
+
+You don't need to do anything here meanwhile. I'll paste the report when the run ends.
+
+**User:**
+okay good
+
+**Claude:**
+The run is still going. I'll paste the full report here when it finishes, which should be about 6 minutes from when it started.
+
+**User:**
+what comes after this
+
+**Claude:**
+Once the run ends:
+
+1. **Compare the two runs in the results viewer.** Open "Results" at the top of the homework page, click "Compare two runs", then "Step 3b: runs/part2 with runs/part3/after". Read "Accuracy". Then under "Claims that changed", set "Change" first to "does not match in A, matches in B", then to "matches in A, does not match in B". A is your full run, and B is this new one.
+2. **Type your three 3b answers in WRITEUP.md**, in your editor: what you changed and why, the numbers before and after, and one claim that went from matching to not matching, if there is one.
+
+After that comes step 3c, "Write it up", the last step.
+
+**User:**
+can i see the python entrance to open the website
+
+**Claude:**
+Run this in a terminal in the homework's folder, and leave that terminal open while you work:
+
+```
+uv run python -m workbench
+```
+
+It opens the homework page in your browser. If it says the page is already running, it shows the address: open that one. "Results" is at the top of the page.
+
+**User:**
+<task-notification>
+<task-id>baqenoycu</task-id>
+<tool-use-id>toolu_01VD5KTSQEzdJX2PE3XYHFdM</tool-use-id>
+<output-file>/private/tmp/claude-501/-Users-laurice-Documents-Collective-Intelligence-comp440-hw3/7c0f5f45-6abc-4616-acb7-f09c73f7e0f9/tasks/baqenoycu.output</output-file>
+<status>completed</status>
+<summary>Background command "Run the agent on the 100 evaluation claims" completed (exit code 0)</summary>
+</task-notification>
+
+**Claude:**
+- 🔧 `Bash` — cat "/private/tmp/claude-501/-Users-laurice-Documents-Collective-Intelligence-comp440-hw3/7c0f5f45-6abc-4616-acb7-f09c73f7e0f9/tasks/baqenoycu.output"
+
+  ```
+  Agent loop: yours (my_loop.py)
+  agent: 0 already done, running 100
+  agent: 10 of 100 done, 1 min so far
+  agent: 20 of 100 done, 1 min so far
+  agent: 30 of 100 done, 2 min so far
+  agent: 40 of 100 done, 2 min so far
+  agent: 50 of 100 done, 3 min so far
+  agent: 60 of 100 done, 3 min so far
+  agent: 70 of 100 done, 4 min so far
+  agent: 80 of 100 done, 4 min so far
+  agent: hover-18967cdb-2737-4ffc-8ccb-8340b499370a failed and was not saved: Request timed out or interrupted. This could be due to a network timeout, dropped connection, or request cancellation. Se...
+  agent: 90 of 100 done, 5 min so far
+  ... (21 more lines)
+  ```
+
+The run finished. This is everything it printed:
+
+```
+Agent loop: yours (my_loop.py)
+agent: 0 already done, running 100
+agent: 10 of 100 done, 1 min so far
+agent: 20 of 100 done, 1 min so far
+agent: 30 of 100 done, 2 min so far
+agent: 40 of 100 done, 2 min so far
+agent: 50 of 100 done, 3 min so far
+agent: 60 of 100 done, 3 min so far
+agent: 70 of 100 done, 4 min so far
+agent: 80 of 100 done, 4 min so far
+agent: hover-18967cdb-2737-4ffc-8ccb-8340b499370a failed and was not saved: Request timed out or interrupted. This could be due to a network timeout, dropped connection, or request cancellation. See https://docs.anthropic.com/en/api/errors#long-requests for more details.
+agent: 90 of 100 done, 5 min so far
+agent: 100 of 100 done, 5 min so far
+
+Share of claims where the verdict matched the label:
+
+                             agent
+HoVer, 2 articles         19/34   
+HoVer, 3 articles         26/33   
+HoVer, 4 articles         17/33   
+All                       62/100  
+
+HoVer, supported          26/50   
+HoVer, not supported      36/50   
+
+Average per claim:
+
+                         lookups   seconds    tokens      cost
+agent                        4.8       9.2     15247    0.0021
+
+1 runs stopped with an error, such as Wikipedia refusing requests. They count as wrong above, but they were not saved: run the same command again to retry them.
+```
+
+One claim failed because a request to the model timed out. It counts as wrong in these tables. Running the same command again, without `--fresh`, retries only that claim. That costs about a fifth of a cent and doesn't touch the other 99.
+
+Do you want me to run it again for that one claim?
 
 <!-- end-session: 7c0f5f45-6abc-4616-acb7-f09c73f7e0f9 -->
