@@ -30,7 +30,7 @@
     },
     {
       "question": "Where did you and Claude disagree, and who do you think is right?",
-      "answer": "We disagreed on 4 of the 8, (2,3,5and 7) \nRow 2 (Patrick Mercer): I labeled it dataset's label is wrong since he resigned before the recommended suspension happened; Claude called it misread. I think I'm right because a recommended suspension isn't an actual suspension.\nRows 3 & 7: I said Wikipedia missing or wrong (Wikipedia removed the Spawn detail and deleted Tiantan Stadium); Claude said wrong page from the search outputs. I'm right since those facts no longer exist on Wikipedia.\nRow 5: I said quit too early (didn't check Paradise/Winchester); Claude said forced a verdict (answered refuted with no contradiction). Claude is right—silence isn't refutation.",
+      "answer": "We disagreed on 4 of the 8, (2,3,5and 7) \nRow 2 (Patrick Mercer): I labeled it dataset's label is wrong since he resigned before the recommended suspension happened; Claude called it misread. I think I'm right because a recommended suspension isn't an actual suspension.\nRows 3 & 7: I said Wikipedia missing or wrong (Wikipedia removed the Spawn detail and deleted Tiantan Stadium); Claude said wrong page from the search outputs. I'm right since those facts no longer exist on Wikipedia.\nRow 5 (CamCutter): I said quit too early , while Claude said forced a verdict. Claude may be right here, jumping to refuted without a contradiction is forcing a verdict. But I would argue that's also quitting too early, it couldv'e continued. This makes me see the limitation in the way I designed my agent earlier where it decides it's own lookup budget at the beginning because things like this can then happen.",
       "written_by": "the student"
     },
     {
