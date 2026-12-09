@@ -177,7 +177,7 @@ def run_agent(claim, client=None, max_steps=None, lookup=run_tool):
                 result = lookup(call.name, call.input)
                 steps += 1
                 trace.append({"tool": call.name, "input": call.input, "result": result})
-                if call.name in ("read", "wikidata"):
+                if call.name in ("read", "wikidata", "BigQuote"):
                     read_so_far.append(result)
                 results.append({"type": "tool_result", "tool_use_id": call.id, "content": result})
         if out_of_steps_now:

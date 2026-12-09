@@ -1934,7 +1934,7 @@ If `claude update` fails or the version doesn't change, paste what it printed he
 <!-- transcript-session: 7c0f5f45-6abc-4616-acb7-f09c73f7e0f9 | 2026-11-17T04:34:58.114Z -->
 ## Session `7c0f5f45` — 2026-11-17 04:34:58
 
-*116 user turns. Tool output shortened; reasoning omitted.*
+*121 user turns. Tool output shortened; reasoning omitted.*
 
 **User:**
 I stopped the homework page on purpose. Don't ask me to start it: it must stay stopped until the last step of the file below. Run `git fetch https://github.com/shilad/comp440-hw3.git main`, then `git show FETCH_HEAD:UPDATE.md`. That file is my instructor's current procedure for updating this homework. Follow it exactly, as if I had typed it.
@@ -6111,5 +6111,221 @@ What does this tell you about using a fixed dataset to judge a system that reads
 ```
 
 Paste it into WRITEUP.md in your editor, since I don't write there for this part. Then start with the first wrong answer in runs/part2 in the results viewer.
+
+**User:**
+<ide_opened_file>The user opened the file /Users/laurice/Documents/Collective Intelligence/comp440-hw3/WRITEUP.md in the IDE. This may or may not be related to the current task.</ide_opened_file>
+
+donee, for extra credit 2, we are using wikiquotes
+
+**Claude:**
+- 🔧 `Bash` — cd "/Users/laurice/Documents/Collective Intelligence/comp440-hw3" && grep -n -A 30 "^## Extra credit" WRITEUP.md
+
+  ```
+  301:## Extra credit
+  302-
+  303-### Find where Wikipedia has changed
+  304-
+  305-Two claims where the agent's quoted evidence supports its verdict and today's Wikipedia disagrees with the dataset's label. If you read ten of the agent's wrong answers and found fewer than two...
+  306-
+  307-| # | Claim (first few words) | The dataset's label | What today's Wikipedia says | What changed on the page, if you can tell |
+  308-|---|---|---|---|---|
+  309-| 1 | Spawn, a fictional character who Mustafa Shakir... | supported | Today's Spawn page says Todd McFarlane created him, and Mustafa Shakir's page doesn't mention Spawn at all, so the agent a...
+  310-| 2 | The people who migrated during the Northern... | supported | Today's Wikipedia doesn't have a page for Tiantan Stadium anymore, and the Chinese dining article says Greater China instead o...
+  311-
+  312-What does this tell you about using a fixed dataset to judge a system that reads a live source?
+  ... (19 more lines)
+  ```
+
+The "Find where Wikipedia has changed" section is filled in: both table rows and the answer. It's under `## Extra credit` at the end of WRITEUP.md.
+
+Using Wikiquote means option 3, giving the agent a fifth tool. Before you start, the README says to tell the instructor which site you picked, so send them a message first.
+
+After that, the tool's design is yours, the same way your loop was. I can write the code once you describe it step by step. Your description should say:
+- what the tool is called, and what the model gives it (a page title, a search term, or something else);
+- what it gets from Wikiquote, and what it sends back to the model (whole page, one section, the first so many characters);
+- what it sends back when nothing is found;
+- whether its text counts as something the agent "read", so quotes from it can pass the quote check.
+
+How should the tool work?
+
+**User:**
+message sent: 
+
+The tool can be called BigQuote, it gets the whole page and sends back the relevant section. When nothing is found it just sends back the same error we see in wikepida or wikidata when nothing is found
+Yeah the quotes should count as read
+
+**Claude:**
+- 🔧 `Bash` — cd "/Users/laurice/Documents/Collective Intelligence/comp440-hw3" && grep -n "def \|section\|not found\|No page\|No Wikipedia" wiki.py | head -60
+
+  ```
+  2:section of a Wikipedia page, and one fact from Wikidata.
+  35:def _headers():
+  62:def _pause(response, tries):
+  75:def _say_waiting(seconds):
+  90:def _get(url, params):
+  119:def _strip_html(text):
+  127:def search(query, limit=5):
+  134:        return f"No Wikipedia pages matched {query!r}."
+  141:def page_text(title):
+  154:def split_sections(text):
+  158:    sections = [("Introduction", parts[0].strip())]
+  160:        sections.append((parts[i + 1].strip(), parts[i + 2].strip()))
+  ... (17 more lines)
+  ```
+
+- 🔧 `Read` — /Users/laurice/Documents/Collective Intelligence/comp440-hw3/wiki.py
+
+  ```
+  141	def page_text(title):
+  142	    """The plain text of a page and the title it resolved to (after redirects).
+  143	    Returns (None, title) if there is no such page."""
+  144	    data = _get(WIKIPEDIA_API, {
+  145	        "action": "query", "prop": "extracts", "explaintext": 1,
+  146	        "redirects": 1, "titles": title,
+  147	    })
+  148	    pages = data.get("query", {}).get("pages", [])
+  149	    if not pages or pages[0].get("missing") or "extract" not in pages[0]:
+  150	        return None, title
+  151	    return pages[0]["extract"], pages[0]["title"]
+  152	
+  ... (30 more lines)
+  ```
+
+Thanks. Your description covers the name, what comes back when nothing is found, and counting its text as read. One thing is still open: **who picks the "relevant section"?** The code can't tell which section is relevant unless someone says how.
+
+For comparison, the `read` tool in wiki.py works like this:
+- The model gives a page title and, if it wants, a section name.
+- With a section name, `read` returns that section if the name matches exactly, ignoring case. Otherwise it returns "<page> has no section called '<name>'. Its sections are: ...".
+- With no section name, it returns the opening paragraphs and the list of the page's sections.
+- With no such page, it returns "There is no Wikipedia page titled '<title>'. Try search() first."
+
+So for BigQuote, does the model name the section, the way it does with `read`? Or does the tool choose one some other way, and if so, how?
+
+**User:**
+Have the model pass title and an optional section, mirroring read. With no section, return the opening text and list of sections. With a section, return that section (case-insensitive) or list the available sections if not found. With no matching page, return a not-found message or fall back to a quick search.
+
+**Claude:**
+That's clear, except for one thing. For a missing page you wrote "a not-found message **or** fall back to a quick search". Those are two different designs, so I need you to pick one:
+
+- **Not-found message:** like `read`, for example "There is no Wikiquote page titled '<title>'." You'd give the exact words, and whether it says "Try search() first", since the agent's `search` tool only searches Wikipedia.
+- **Quick search:** the tool searches Wikiquote for the title and sends back what it finds. Then you'd also say how many results it returns, and whether it sends back just their titles or reads the top one.
+
+Which do you want, with those details?
+
+**User:**
+fall back
+
+**Claude:**
+Fallback to a search it is. Two details are still missing, and I can't fill them in myself:
+
+1. **How many results** does the search return? `search` in wiki.py returns up to 5.
+2. **What does it send back?** Only the matching titles, so the model can call BigQuote again with one of them? Or does it read the top result's opening text and section list straight away?
+
+Tell me both, and also the wording if no Wikiquote pages match at all. Mirroring `search`, that would be something like "No Wikiquote pages matched '<title>'."
+
+**User:**
+eturn only the matching page titles (like search does) so the model can call BigQuote again with the exact title it wants. a generic message is okay to say I"No Wikiquote pages matched '<title>'.".
+
+**Claude:**
+- 🔧 `Bash` — cd "/Users/laurice/Documents/Collective Intelligence/comp440-hw3" && sed -n 1,34p wiki.py; sed -n 119,140p wiki.py; grep -n "TOOLS\|def run_tool\|wikidata\|\"read\"\|'read'" agent.py
+
+  ```
+  """The three lookup tools the agent can use: Wikipedia search, reading one
+  section of a Wikipedia page, and one fact from Wikidata.
+  
+  Every request is cached in .cache/, so running the same claim twice doesn't
+  hit Wikipedia twice. Each function returns plain text, because that is what
+  the agent reads.
+  """
+  
+  import hashlib
+  import html
+  import json
+  import os
+  ... (52 more lines)
+  ```
+
+- 🔧 `Read` — /Users/laurice/Documents/Collective Intelligence/comp440-hw3/agent.py
+
+  ```
+  37	TOOLS = [
+  38	    {
+  39	        "name": "search",
+  40	        "description": "Search Wikipedia. Returns the top page titles, each with a short snippet.",
+  41	        "input_schema": {
+  42	            "type": "object",
+  43	            "properties": {"query": {"type": "string"}},
+  44	            "required": ["query"],
+  45	            "additionalProperties": False,
+  46	        },
+  47	    },
+  48	    {
+  ... (50 more lines)
+  ```
+
+- 🔧 `Edit` — /Users/laurice/Documents/Collective Intelligence/comp440-hw3/wiki.py
+
+  ```
+  The file /Users/laurice/Documents/Collective Intelligence/comp440-hw3/wiki.py has been updated successfully.
+  ```
+
+- 🔧 `Edit` — /Users/laurice/Documents/Collective Intelligence/comp440-hw3/agent.py
+
+  ```
+  The file /Users/laurice/Documents/Collective Intelligence/comp440-hw3/agent.py has been updated successfully.
+  ```
+
+- 🔧 `Edit` — /Users/laurice/Documents/Collective Intelligence/comp440-hw3/agent.py
+
+  ```
+  The file /Users/laurice/Documents/Collective Intelligence/comp440-hw3/agent.py has been updated successfully.
+  ```
+
+- 🔧 `Edit` — /Users/laurice/Documents/Collective Intelligence/comp440-hw3/my_loop.py
+
+  ```
+  The file /Users/laurice/Documents/Collective Intelligence/comp440-hw3/my_loop.py has been updated successfully. (note: the file had been modified on disk since you last read it — the edit applied c...
+  ```
+
+- 🔧 `Bash` — cd "/Users/laurice/Documents/Collective Intelligence/comp440-hw3" && git status --short && git diff my_loop.py && uv run python check_loop.py
+
+  ```
+   M agent.py
+   M my_loop.py
+   M wiki.py
+  diff --git a/my_loop.py b/my_loop.py
+  index 20dadae..1f643cb 100644
+  --- a/my_loop.py
+  +++ b/my_loop.py
+  @@ -177,7 +177,7 @@ def run_agent(claim, client=None, max_steps=None, lookup=run_tool):
+                   result = lookup(call.name, call.input)
+                   steps += 1
+                   trace.append({"tool": call.name, "input": call.input, "result": result})
+  -                if call.name in ("read", "wikidata"):
+  ... (12 more lines)
+  ```
+
+BigQuote is written, and the check still passes:
+
+```
+ok         1. Ask the model
+ok         2. Make its lookups
+ok         3. Stop with the answer
+ok         4. Stop at the limit
+ok         5. Count the lookups
+ok         Count the tokens (extra credit)
+
+Every rule passes. From now on your copy's agent runs on your loop (my_loop.py).
+```
+
+What changed:
+- **wiki.py:** a new `bigquote(title, section=None)` that reads from en.wikiquote.org.
+  - With no section, it returns the opening text and the list of sections.
+  - With a section, it returns that section, ignoring case, or the list of sections if the name isn't found.
+  - With no page by that title, it returns up to 5 matching titles, or "No Wikiquote pages matched '<title>'."
+- **agent.py:** a BigQuote entry in the tool list, worded like `read`'s, and one line in `run_tool`.
+- **my_loop.py:** BigQuote results now go into `read_so_far`, so quotes from them pass the quote check. Each BigQuote call counts as a lookup.
+
+One open question. The `answer` tool's description still tells the model that evidence must be copied "from a read() or wikidata() result". The quote check accepts BigQuote text now, but the model is never told it may quote it. Do you want that description changed to name BigQuote too, and if so, in what words?
 
 <!-- end-session: 7c0f5f45-6abc-4616-acb7-f09c73f7e0f9 -->

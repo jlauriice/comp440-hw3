@@ -179,6 +179,41 @@ def read(title, section=None):
     return f"{resolved} has no section called {section!r}. Its sections are: {names}"
 
 
+# ---------- BigQuote (Wikiquote) ----------
+
+WIKIQUOTE_API = "https://en.wikiquote.org/w/api.php"
+
+
+def bigquote(title, section=None):
+    """Read one section of a Wikiquote page, mirroring read(). With no section,
+    returns the opening text and the list of the page's sections. With no
+    matching page, returns up to 5 matching Wikiquote titles."""
+    data = _get(WIKIQUOTE_API, {
+        "action": "query", "prop": "extracts", "explaintext": 1,
+        "redirects": 1, "titles": title,
+    })
+    pages = data.get("query", {}).get("pages", [])
+    if not pages or pages[0].get("missing") or "extract" not in pages[0]:
+        found = _get(WIKIQUOTE_API, {
+            "action": "query", "list": "search", "srsearch": title, "srlimit": 5,
+        })
+        hits = found.get("query", {}).get("search", [])
+        if not hits:
+            return f"No Wikiquote pages matched {title!r}."
+        return "\n".join(f"{i}. {h['title']}" for i, h in enumerate(hits, 1))
+    text, resolved = pages[0]["extract"], pages[0]["title"]
+    sections = split_sections(text)
+    if section is None:
+        intro = sections[0][1] if sections else ""
+        names = ", ".join(h for h, _ in sections[1:]) or "(none)"
+        return f"Wikiquote page: {resolved}\n\n{intro}\n\nSections: {names}"
+    for heading, body in sections:
+        if heading.lower() == section.lower():
+            return f"Wikiquote page: {resolved}, section: {heading}\n\n{body}"
+    names = ", ".join(h for h, _ in sections)
+    return f"{resolved} has no section called {section!r}. Its sections are: {names}"
+
+
 # ---------- wikidata ----------
 
 def _wikidata_id(name, kind):

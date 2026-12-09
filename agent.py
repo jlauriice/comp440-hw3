@@ -68,6 +68,18 @@ TOOLS = [
         },
     },
     {
+        "name": "BigQuote",
+        "description": ("Read one section of a Wikiquote page. With no section, returns the "
+                        "opening text and the list of the page's sections. If no page has "
+                        "that title, returns up to 5 matching Wikiquote page titles."),
+        "input_schema": {
+            "type": "object",
+            "properties": {"title": {"type": "string"}, "section": {"type": "string"}},
+            "required": ["title"],
+            "additionalProperties": False,
+        },
+    },
+    {
         "name": "answer",
         "description": ("Give your final verdict and end the check. A verdict of supported or "
                         "refuted needs at least one evidence item. Each evidence item must be "
@@ -94,6 +106,8 @@ def run_tool(name, args):
         return wiki.read(args["title"], args.get("section"))
     if name == "wikidata":
         return wiki.wikidata(args["entity"], args["property"])
+    if name == "BigQuote":
+        return wiki.bigquote(args["title"], args.get("section"))
     return f"There is no tool called {name!r}."
 
 
