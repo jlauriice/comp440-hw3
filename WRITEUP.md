@@ -313,6 +313,26 @@ What does this tell you about using a fixed dataset to judge a system that reads
 
 > Using a fixed 2017 dataset to grade an agent that reads live Wikipedia mixes up real agent mistakes with pages that have simply changed since 2017. When editors delete articles, cut out trivia, or rewrite sentences over the years, the agent gets marked wrong even when it accurately reports what Wikipedia says today. So raw accuracy against an old dataset makes the agent look worse than it really is unless you also check whether its quotes actually back up its answer.
 
+### Fifth tool: BigQuote (Wikiquote)
+
+I added BigQuote(title, section=None) as a fifth tool to search and read pages from Wikiquote (en.wikiquote.org).
+
+| Run | Overall accuracy | BigQuote calls |
+|---|---|---|
+| runs/part2 (baseline agent) | 68/100 | 0 |
+| runs/extra/bigquote (before instructions update) | 68/100 | 0 |
+| runs/extra/bigquote2 (after instructions update) | 66/100 | 1 |
+
+>Before I updated instructions.md, the agent never used BigQuote (0 calls, 68/100 accuracy) because Wikipedia and Wikidata already covered the encyclopedia facts in HoVer. After I added a hint telling the agent to try BigQuote when Wikipedia is missing something, it called BigQuote once and the verdict stayed doesn't say. Accuracy went from 68/100 to 66/100 not sure why though. 
+
+When do the two sources disagree?
+
+>Even though they didn't clash directly on these 100 claims, Wikipedia and Wikiquote disagree in a few common ways. First, Wikipedia covers way more topics (almost every notable actor, stadium, or historical event), while Wikiquote only has pages for people, movies, or books with notable quotes, like how Mustafa Shakir has a Wikipedia page but no Wikiquote page. Second, Wikiquote separates verified quotes from Misattributed or Disputed sections and tracks exact primary-source wording, whereas Wikipedia might use a paraphrase or skip a quote completely. Third, both sites are edited by volunteers on different schedules, so one site might still have a cast credit or background detail that the other site already deleted.
+
+How should the agent decide which to believe?
+
+>The agent should match the tool to the type of claim. It should trust Wikipedia and Wikidata first for biographical facts, dates, geography, and general encyclopedia claims, since HoVer comes from Wikipedia and Wikipedia has stricter sourcing rules for general facts. It should trust Wikiquote first when a claim is actually about who said a quote, the exact wording from a book or movie, or whether a famous quote is misattributed. If one source has a specific cited section (like Wikiquote's Misattributed section) and the other only mentions something in passing, it should go with the more specific one. Finally, if both sources directly contradict each other on a basic fact without clear proof, the agent should just answer doesn't say instead of guessing.
+
 ## Answers to questions the update removed
 
 An update to the homework removed these questions. My answers to them are kept here as I wrote them.
