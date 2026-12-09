@@ -315,7 +315,7 @@ What does this tell you about using a fixed dataset to judge a system that reads
 
 ### Fifth tool: BigQuote (Wikiquote)
 
-I added BigQuote(title, section=None) as a fifth tool to search and read pages from Wikiquote (en.wikiquote.org).
+I added BigQuote as a fifth tool to search and read pages from Wikiquote (en.wikiquote.org).
 
 | Run | Overall accuracy | BigQuote calls |
 |---|---|---|
@@ -331,7 +331,7 @@ When do the two sources disagree?
 
 How should the agent decide which to believe?
 
->
+> Pick the source based on what the claim is about. Trust Wikipedia and Wikidata first for general facts, dates, and biographies. Trust Wikiquote first for exact quote wording or who said something. If both sources directly disagree on a basic fact without clear proof, just answer doesn't say instead of guessing.
 
 ## Answers to questions the update removed
 
