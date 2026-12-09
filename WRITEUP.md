@@ -327,11 +327,11 @@ I added BigQuote(title, section=None) as a fifth tool to search and read pages f
 
 When do the two sources disagree?
 
->Even though they didn't clash directly on these 100 claims, Wikipedia and Wikiquote disagree in a few common ways. First, Wikipedia covers way more topics (almost every notable actor, stadium, or historical event), while Wikiquote only has pages for people, movies, or books with notable quotes, like how Mustafa Shakir has a Wikipedia page but no Wikiquote page. Second, Wikiquote separates verified quotes from Misattributed or Disputed sections and tracks exact primary-source wording, whereas Wikipedia might use a paraphrase or skip a quote completely. Third, both sites are edited by volunteers on different schedules, so one site might still have a cast credit or background detail that the other site already deleted.
+>They didn't clash directly on these 100 claim. I suppose both sites are edited by volunteers on different schedules, so one site might still have a cast credit or background detail that the other site already deleted which may lead to disagreement but with the 100 we used we didn't see that sadly. 
 
 How should the agent decide which to believe?
 
->The agent should match the tool to the type of claim. It should trust Wikipedia and Wikidata first for biographical facts, dates, geography, and general encyclopedia claims, since HoVer comes from Wikipedia and Wikipedia has stricter sourcing rules for general facts. It should trust Wikiquote first when a claim is actually about who said a quote, the exact wording from a book or movie, or whether a famous quote is misattributed. If one source has a specific cited section (like Wikiquote's Misattributed section) and the other only mentions something in passing, it should go with the more specific one. Finally, if both sources directly contradict each other on a basic fact without clear proof, the agent should just answer doesn't say instead of guessing.
+>
 
 ## Answers to questions the update removed
 
