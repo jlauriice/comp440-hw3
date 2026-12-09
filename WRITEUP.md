@@ -306,8 +306,8 @@ Two claims where the agent's quoted evidence supports its verdict and today's Wi
 
 | # | Claim (first few words) | The dataset's label | What today's Wikipedia says | What changed on the page, if you can tell |
 |---|---|---|---|---|
-| 1 | Spawn, a fictional character who Mustafa Shakir... | `supported` | Today's `Spawn (character)` confirms Todd McFarlane created Spawn, while `Mustafa Shakir` makes no mention of Spawn or any interest in playing him, so the agent answered `doesn't say`. | Volunteer editors removed the trivia/rumor about Mustafa Shakir expressing interest in playing Spawn from his *Biography and career* section after the 2017 HoVer snapshot. |
-| 2 | The people who migrated during the Northern... | `supported` | Today's Wikipedia has no page titled `Tiantan Stadium` (`read("Tiantan Stadium")` returns `"There is no Wikipedia page titled 'Tiantan Stadium'."`), and `Customs and etiquette in Chinese dining` says `"Greater China"` instead of `"part of a country"`, so the agent answered `doesn't say`. | The standalone `Tiantan Stadium` article that existed in the 2017 Wikipedia snapshot was later deleted/removed, and the lead of `Customs and etiquette in Chinese dining` was reworded from `"part of China"` to `"Greater China"`. |
+| 1 | Spawn, a fictional character who Mustafa Shakir... | supported | Today's Spawn page says Todd McFarlane created him, and Mustafa Shakir's page doesn't mention Spawn at all, so the agent answered doesn't say. | Editors removed the line about Mustafa Shakir wanting to play Spawn from his bio sometime after 2017. |
+| 2 | The people who migrated during the Northern... | supported | Today's Wikipedia doesn't have a page for Tiantan Stadium anymore, and the Chinese dining article says Greater China instead of part of a country, so the agent answered doesn't say. | The Tiantan Stadium article from 2017 was deleted, and the intro of the Chinese dining page got rewritten to say Greater China. |
 
 What does this tell you about using a fixed dataset to judge a system that reads a live source?
 
